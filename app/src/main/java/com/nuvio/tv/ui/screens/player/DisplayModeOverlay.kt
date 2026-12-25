@@ -106,7 +106,7 @@ fun DisplayModeOverlay(
     Column(
         modifier = modifier
             .alpha(containerAlpha.value)
-            .padding(end = NuvioTheme.spacing.xxl, top = NuvioTheme.spacing.xl),
+            .padding(end = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal, top = com.nuvio.tv.ui.kino.KinoPlayerMetrics.BelowTitle),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
         horizontalAlignment = Alignment.End
     ) {

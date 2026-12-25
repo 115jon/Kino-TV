@@ -243,6 +243,7 @@ fun PlayerScreen(
     val isRtl = isRtlLayout()
     val containerFocusRequester = remember { FocusRequester() }
     val playPauseFocusRequester = remember { FocusRequester() }
+    val kinoFocus = com.nuvio.tv.ui.kino.rememberKinoPlayerFocusMemory(uiState.showControls)
     val progressBarFocusRequester = remember { FocusRequester() }
     val episodesFocusRequester = remember { FocusRequester() }
     val chaptersFocusRequester = remember { FocusRequester() }
@@ -605,7 +606,7 @@ fun PlayerScreen(
             // Wait for AnimatedVisibility animation to complete before focusing play/pause button
             kotlinx.coroutines.delay(250)
             try {
-                playPauseFocusRequester.requestFocus()
+                kinoFocus.restore(playPauseFocusRequester)
             } catch (e: Exception) {
                 // Focus requester may not be ready yet
             }
@@ -650,10 +651,10 @@ fun PlayerScreen(
     val playerHasError by rememberUpdatedState(uiState.error != null)
     LaunchedEffect(focusPlayAfterMoreBack) {
         if (!focusPlayAfterMoreBack) return@LaunchedEffect
-        runCatching { playPauseFocusRequester.requestFocus() }
+        kinoFocus.restore(playPauseFocusRequester)
         delay(200)
         if (!moreDialogOpen && controlsVisibleForMoreBack && !playerHasError) {
-            playPauseFocusRequester.requestFocusAfterFrames(frames = 0)
+            kinoFocus.restore(playPauseFocusRequester)
         }
         focusPlayAfterMoreBack = false
     }
@@ -873,6 +874,13 @@ fun PlayerScreen(
                         uiState.postPlayMode is PostPlayMode.StillWatching ||
                         postPlayRecommendationState.isVisible ||
                         uiState.error != null
+                // Kino: the end-of-playback prompts and the error screen still get no media keys.
+                val kinoPanelOpen = panelOrDialogOpen && uiState.error == null &&
+                        uiState.postPlayMode !is PostPlayMode.StillWatching &&
+                        !shouldConfirmNextEpisodeOnEnd && !postPlayRecommendationState.isVisible
+                if (com.nuvio.tv.ui.kino.kinoPanelMediaKey(keyEvent, kinoPanelOpen, viewModel::onEvent)) {
+                    return@onKeyEvent true
+                }
                 if (panelOrDialogOpen) return@onKeyEvent false
 
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_UP) {
@@ -1370,7 +1378,7 @@ fun PlayerScreen(
                 viewModel = viewModel,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(start = NuvioTheme.spacing.xl, top = NuvioTheme.spacing.xl)
+                    .padding(start = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal, top = com.nuvio.tv.ui.kino.KinoPlayerMetrics.belowTitle(uiState.showControls))
                     .zIndex(2.75f)
                     .then(playerControlsDim)
             )
@@ -1387,7 +1395,7 @@ fun PlayerScreen(
             totalProgress = uiState.torrentTotalProgress,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(top = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg)
+                .padding(top = com.nuvio.tv.ui.kino.KinoPlayerMetrics.belowTitle(uiState.showControls), end = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal)
                 .zIndex(2.7f)
                 .then(playerControlsDim)
         )
@@ -1433,7 +1441,7 @@ fun PlayerScreen(
         }
 
         val skipButtonBottomPaddingState = animateDpAsState(
-            targetValue = if (uiState.showControls) 122.dp else 30.dp,
+            targetValue = com.nuvio.tv.ui.kino.KinoPlayerMetrics.floatingBottom(uiState.showControls),
             animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast),
             label = "skipButtonBottomPadding"
         )
@@ -1482,7 +1490,7 @@ fun PlayerScreen(
             },
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = NuvioTheme.spacing.xxl)
+                .padding(start = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal)
                 .offset { IntOffset(0, -skipButtonBottomPaddingState.value.roundToPx()) }
                 .zIndex(2.1f)
                 .then(playerControlsDim)
@@ -1500,7 +1508,7 @@ fun PlayerScreen(
             onDismissStillWatching = { viewModel.onEvent(PlayerEvent.OnDismissStillWatchingPrompt) },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(end = 26.dp, bottom = if (uiState.showControls) 122.dp else 30.dp)
+                .padding(end = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal, bottom = com.nuvio.tv.ui.kino.KinoPlayerMetrics.floatingBottom(uiState.showControls || seekOverlayVisible))
                 .zIndex(2.1f)
                 .then(playerControlsDim)
                 .reportSubtitleClearance(subtitleClearanceGapPx) { postPlayClearancePx = it },
@@ -1552,11 +1560,11 @@ fun PlayerScreen(
             exit = fadeOut(animationSpec = tween(150)),
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(end = 28.dp, top = NuvioTheme.spacing.xl)
+                .padding(end = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal, top = com.nuvio.tv.ui.kino.KinoSafeArea.Vertical)
                 .zIndex(2.15f)
                 .then(playerControlsDim)
         ) {
-            PlayerClockOverlayHost(
+            com.nuvio.tv.ui.kino.KinoPlayerClockHost(
                 viewModel = viewModel,
                 playbackSpeed = uiState.playbackSpeed
             )
@@ -1570,7 +1578,8 @@ fun PlayerScreen(
             modifier = playerControlsDim
         ) {
             val context = LocalContext.current
-            PlayerControlsOverlay(
+            com.nuvio.tv.ui.kino.KinoPlayerControlsOverlay(
+                focusMemory = kinoFocus,
                 uiState = uiState,
                 playerBadges = playerBadges,
                 viewModel = viewModel,
@@ -1783,10 +1792,16 @@ fun PlayerScreen(
             exit = fadeOut(animationSpec = tween(150)),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .reportSubtitleClearance(subtitleClearanceGapPx) { seekClearancePx = it }
+                .reportSubtitleClearance(subtitleClearanceGapPx) {
+                    seekClearancePx = com.nuvio.tv.ui.kino.kinoSeekClearance(
+                        measuredPx = it,
+                        gapPx = subtitleClearanceGapPx,
+                        hasChapterTitle = uiState.showChapterTitle && uiState.chapters.isNotEmpty()
+                    )
+                }
                 .then(playerControlsDim)
         ) {
-            SeekOverlayHost(
+            com.nuvio.tv.ui.kino.KinoSeekOverlayHost(
                 viewModel = viewModel,
                 chapters = uiState.chapters,
                 showChapterTitle = uiState.showChapterTitle
@@ -4446,10 +4461,10 @@ internal fun PlayerOverlayButton(
         enabled = enabled,
         modifier = modifier,
         colors = ButtonDefaults.colors(
-            containerColor = if (primary) Color.White else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = if (primary) Color.White else NuvioTheme.colors.Secondary,
-            contentColor = if (primary) Color.Black else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = if (primary) Color.Black else NuvioTheme.colors.OnSecondary
+            containerColor = if (primary) com.nuvio.tv.ui.kino.KinoPalette.ControlPrimary else com.nuvio.tv.ui.kino.KinoPalette.Control,
+            focusedContainerColor = com.nuvio.tv.ui.kino.KinoPalette.Bone,
+            contentColor = com.nuvio.tv.ui.kino.KinoPalette.Bone,
+            focusedContentColor = com.nuvio.tv.ui.kino.KinoPalette.Ink
         ),
         shape = ButtonDefaults.shape(shape = shape),
         border = ButtonDefaults.border(

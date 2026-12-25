@@ -115,7 +115,7 @@ fun ParentalGuideOverlay(
     Row(
         modifier = modifier
             .alpha(containerAlpha.value)
-            .padding(start = NuvioTheme.spacing.xxl, top = NuvioTheme.spacing.xl),
+            .padding(start = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal, top = com.nuvio.tv.ui.kino.KinoPlayerMetrics.BelowTitle),
         verticalAlignment = Alignment.Top
     ) {
         // Animated vertical line
