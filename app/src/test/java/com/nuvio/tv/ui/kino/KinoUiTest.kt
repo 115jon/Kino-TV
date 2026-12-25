@@ -53,6 +53,7 @@ import org.junit.rules.RuleChain
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.ConscryptMode
 import org.robolectric.annotation.GraphicsMode
 
 internal const val TV_SCREEN = "w960dp-h540dp-land-xhdpi"
@@ -60,6 +61,8 @@ internal const val TV_SCREEN = "w960dp-h540dp-land-xhdpi"
 /** A 1920x1080 TV driven by a remote. Pictures go to app/build/outputs/roborazzi. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
+// The app pins the Android build of Conscrypt, which has no library for the JVM. These tests need none.
+@ConscryptMode(ConscryptMode.Mode.OFF)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = TV_SCREEN, application = Application::class)
 abstract class KinoUiTest {
