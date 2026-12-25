@@ -105,7 +105,7 @@ internal val brokenImageUrls = java.util.Collections.synchronizedSet(mutableSetO
 private const val TITLE_MARQUEE_DELAY_MS = 3_000L
 
 // Poster cards are narrower than landscape cards, so the title is scaled down to fit more of it.
-private const val POSTER_TITLE_SCALE = 0.85f
+private const val POSTER_TITLE_SCALE = 1f
 
 // Line height multiplier for the poster title, kept near 1 so the row below the artwork stays compact.
 private const val POSTER_TITLE_LINE_HEIGHT = 1.1f
@@ -116,7 +116,7 @@ internal fun TextStyle.posterTitleStyle(): TextStyle {
 }
 
 // Fixed height of the poster title row, sized for the two lines the mobile card allows.
-private val POSTER_TITLE_BLOCK_HEIGHT = 30.dp
+private val POSTER_TITLE_BLOCK_HEIGHT = 32.dp
 
 // Width to height ratio of poster art, used to size the wide card's artwork strip.
 private const val WIDE_POSTER_ASPECT = 2f / 3f

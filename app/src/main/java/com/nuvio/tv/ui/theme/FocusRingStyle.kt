@@ -23,7 +23,7 @@ class NuvioFocusRingStyle internal constructor(
     }
 
     fun border(width: Dp, alpha: Float = 1f): BorderStroke {
-        return BorderStroke(width, brush(alpha))
+        return BorderStroke(com.nuvio.tv.ui.kino.kinoRingWidth(width), brush(alpha))
     }
 }
 

@@ -81,15 +81,7 @@ object ThemeColors {
         backgroundCard = Color(0xFF241A1F)
     )
 
-    val White = ThemeColorPalette(
-        secondary = NuvioPrimitives.neutral100,
-        secondaryVariant = NuvioPrimitives.neutral200,
-        onSecondary = NuvioPrimitives.neutral925,
-        onSecondaryVariant = NuvioPrimitives.neutral925,
-        focusRing = NuvioPrimitives.white,
-        focusBackground = Color(0xFF303030),
-        backgroundCard = NuvioPrimitives.neutral850
-    )
+    val White = com.nuvio.tv.ui.kino.KinoPalette.White
 
     fun getColorPalette(
         theme: AppTheme,

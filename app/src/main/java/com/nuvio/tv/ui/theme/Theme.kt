@@ -71,7 +71,7 @@ fun NuvioTheme(
         amoledMode = amoledMode,
         amoledSurfacesMode = amoledSurfacesMode
     )
-    val typography = buildNuvioTypography(getFontFamily(appFont))
+    val typography = com.nuvio.tv.ui.kino.kinoTenFoot(buildNuvioTypography(getFontFamily(appFont)))
     val textStyles = buildNuvioTextStyles(typography)
 
     val materialColorScheme = darkColorScheme(

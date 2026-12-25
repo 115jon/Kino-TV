@@ -666,6 +666,12 @@ private class LightweightCardVisualNode(
         val outlineStroke = borderStroke?.takeIf { it.width == strokeWidthPx }
             ?: Stroke(width = strokeWidthPx, cap = StrokeCap.Round).also { borderStroke = it }
         inset(inset = -border.inset.toPx()) {
+            // Kino: a black line on both sides of the ring, so it shows on bright artwork too.
+            drawOutline(
+                outline = borderOutlineCache.get(borderShape, size, layoutDirection, this),
+                color = com.nuvio.tv.ui.kino.KinoPalette.Keyline,
+                style = com.nuvio.tv.ui.kino.kinoKeylineStroke(this, strokeWidthPx)
+            )
             drawOutline(
                 outline = borderOutlineCache.get(borderShape, size, layoutDirection, this),
                 brush = border.border.brush,

@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.Color
 object NuvioPrimitives {
     val transparent = Color.Transparent
     val black = Color(0xFF000000)
-    val white = Color(0xFFFFFFFF)
+    val white = Color(0xFFF1EDE6)
     val neutral950 = Color(0xFF0D0D0D)
     val neutral925 = Color(0xFF111111)
     val neutral900 = Color(0xFF1A1A1A)
@@ -16,9 +16,9 @@ object NuvioPrimitives {
     val neutral750 = Color(0xFF333333)
     val neutral700 = Color(0xFF4D4D4D)
     val neutral650 = Color(0xFF6F6F6F)
-    val neutral600 = Color(0xFF808080)
+    val neutral600 = Color(0xFF9A9D93)
     val neutral500 = Color(0xFF9E9E9E)
-    val neutral400 = Color(0xFFB3B3B3)
+    val neutral400 = Color(0xFFC4C1B8)
     val neutral200 = Color(0xFFE0E0E0)
     val neutral100 = Color(0xFFF5F5F5)
     val red500 = Color(0xFFE53935)
