@@ -153,7 +153,7 @@ internal fun EpisodeShufflePreview(
                             maxLines = if (compact) 3 else 4, overflow = TextOverflow.Ellipsis)
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        PlayButton(
+                        com.nuvio.tv.ui.kino.KinoPlayButton(
                             text = stringResource(when {
                                 starting -> R.string.shuffle_starting
                                 isResume -> R.string.detail_btn_resume

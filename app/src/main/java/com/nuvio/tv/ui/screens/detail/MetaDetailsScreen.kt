@@ -2803,7 +2803,7 @@ private fun MetaDetailsContent(
             // Hero as first item in the lazy column
             item(key = "hero", contentType = "hero") {
                 Box(modifier = Modifier.bringIntoViewResponder(heroNoScrollResponder)) {
-                    HeroContentSection(
+                    com.nuvio.tv.ui.kino.KinoDetailsHero(
                         meta = meta,
                         nextEpisode = nextEpisode,
                         nextToWatch = nextToWatch,
