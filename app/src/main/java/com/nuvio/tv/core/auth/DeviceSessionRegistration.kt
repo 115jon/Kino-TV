@@ -6,6 +6,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.core.build.KinoBrand
 import com.nuvio.tv.core.sync.SyncClientIdentity
 import com.nuvio.tv.domain.model.AuthState
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -24,7 +25,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 private const val TAG = "DeviceSessionRegistration"
-private const val CLIENT_NAME = "Kino TV"
+private const val CLIENT_NAME = KinoBrand.TV_NAME
 private const val REGISTRATION_INTERVAL_MS = 15 * 60 * 1000L
 private const val MAX_DEVICE_NAME_LENGTH = 160
 

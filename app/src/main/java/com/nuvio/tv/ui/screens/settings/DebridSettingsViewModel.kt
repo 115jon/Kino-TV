@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
+import com.nuvio.tv.core.build.KinoBrand
 import com.nuvio.tv.core.debrid.DebridDeviceAuthorization
 import com.nuvio.tv.core.debrid.DebridDeviceAuthorizationTokenResult
 import com.nuvio.tv.core.debrid.DebridProviderCapability
@@ -248,7 +249,7 @@ class DebridSettingsViewModel @Inject constructor(
     suspend fun startDeviceAuthorization(providerId: String): DebridDeviceAuthorization? {
         return when (DebridProviders.byId(providerId)?.id) {
             DebridProviders.TORBOX_ID -> {
-                val response = torboxApi.startDeviceAuthorization("Nuvio")
+                val response = torboxApi.startDeviceAuthorization(KinoBrand.NAME)
                 val data = response.body()?.takeIf { response.isSuccessful && it.success != false }?.data
                     ?: return null
                 val deviceCode = data.deviceCode?.takeIf { it.isNotBlank() } ?: return null

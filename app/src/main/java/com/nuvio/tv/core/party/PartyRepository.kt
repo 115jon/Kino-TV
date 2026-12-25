@@ -2,6 +2,7 @@ package com.nuvio.tv.core.party
 
 import android.util.Log
 import com.nuvio.tv.core.auth.AuthManager
+import com.nuvio.tv.core.build.KinoBrand
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.sync.SyncClientIdentity
 import com.nuvio.tv.data.remote.supabase.AvatarRepository
@@ -707,7 +708,7 @@ class PartyRepository @Inject constructor(
 
     private companion object {
         const val TAG = "Party"
-        const val DEFAULT_NAME = "Nuvio"
+        const val DEFAULT_NAME = KinoBrand.NAME
         val COLOR_PATTERN = Regex("^#[0-9A-Fa-f]{6}$")
         val HEARTBEAT_INTERVAL = 2.minutes
         val PERSIST_DELAY = 1.5.seconds

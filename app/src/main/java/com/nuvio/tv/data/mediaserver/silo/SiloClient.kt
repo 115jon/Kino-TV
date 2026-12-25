@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.mediaserver.silo
 
+import com.nuvio.tv.core.build.KinoBrand
 import com.nuvio.tv.data.mediaserver.ServerException
 import com.nuvio.tv.data.mediaserver.ServerFailure
 import com.nuvio.tv.data.mediaserver.mediabrowser.ServerClientIdentity
@@ -45,13 +46,13 @@ internal class SiloClient(
 
     /** The name the server shows for this device in its list of signed-in devices. */
     val deviceName: String
-        get() = "Nuvio on ${identity.device}"
+        get() = "${KinoBrand.NAME} on ${identity.device}"
 
     val deviceHeaders: Map<String, String>
         get() = mapOf(
             "X-Device-ID" to deviceId,
             "X-Silo-Device-Id" to deviceId,
-            "X-Client-Name" to "Nuvio",
+            "X-Client-Name" to KinoBrand.NAME,
             "X-Client-Version" to identity.version.take(MAX_HEADER)
         )
 

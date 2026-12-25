@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.mediaserver.plex
 
+import com.nuvio.tv.core.build.KinoBrand
 import com.nuvio.tv.data.mediaserver.ServerException
 import com.nuvio.tv.data.mediaserver.ServerFailure
 import com.nuvio.tv.data.mediaserver.mediabrowser.ServerClientIdentity
@@ -124,7 +125,7 @@ internal class PlexClient(
     }
 
     companion object {
-        const val PRODUCT = "Nuvio"
+        const val PRODUCT = KinoBrand.NAME
         const val TOKEN_HEADER = "X-Plex-Token"
         private const val MAX_HEADER = 64
         private const val MAX_BODY_BYTES = 16L * 1024L * 1024L

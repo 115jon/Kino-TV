@@ -1,5 +1,6 @@
 package com.nuvio.tv.data.mediaserver.mediabrowser
 
+import com.nuvio.tv.core.build.KinoBrand
 import com.nuvio.tv.data.mediaserver.ServerException
 import com.nuvio.tv.data.mediaserver.ServerFailure
 import java.io.IOException
@@ -89,7 +90,7 @@ internal class MediaBrowserClient(
     }
 
     fun authorizationValue(token: String?): String = buildString {
-        append("MediaBrowser Client=\"Nuvio\", Device=\"")
+        append("MediaBrowser Client=\"${KinoBrand.NAME}\", Device=\"")
         append(identity.device.headerValue())
         append("\", DeviceId=\"")
         append(deviceId.headerValue())
