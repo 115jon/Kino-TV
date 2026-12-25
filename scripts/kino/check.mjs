@@ -47,6 +47,55 @@ export const HOOKS = [
   ["our release workflow", ".github/workflows/android-release.yml", "KINO_RELEASE_KEYSTORE_BASE64"],
   ["fork notice", "FORK_NOTICE.md", "GNU General Public License v3.0"],
   ["license", "LICENSE", "GNU GENERAL PUBLIC LICENSE"],
+  // Kino's interface, see app/src/main/java/com/nuvio/tv/ui/kino
+  ["UI palette", `${APP}/ui/theme/ThemeColors.kt`, "val White = com.nuvio.tv.ui.kino.KinoPalette.White"],
+  ["UI bone text", `${APP}/ui/theme/PrimitiveTokens.kt`, "val white = Color(0xFFF1EDE6)"],
+  ["UI tertiary text", `${APP}/ui/theme/PrimitiveTokens.kt`, "val neutral600 = Color(0xFF9A9D93)"],
+  ["UI secondary text", `${APP}/ui/theme/PrimitiveTokens.kt`, "val neutral400 = Color(0xFFC4C1B8)"],
+  ["UI ten-foot type", `${APP}/ui/theme/Theme.kt`, "com.nuvio.tv.ui.kino.kinoTenFoot("],
+  ["UI focus ring width", `${APP}/ui/theme/FocusRingStyle.kt`, "com.nuvio.tv.ui.kino.kinoRingWidth("],
+  ["UI poster title size", `${APP}/ui/components/ContinueWatchingSection.kt`, "POSTER_TITLE_SCALE = 1f"],
+  ["UI poster title room", `${APP}/ui/components/ContinueWatchingSection.kt`, "POSTER_TITLE_BLOCK_HEIGHT = 32.dp"],
+  ["UI focus ring keyline", `${APP}/ui/components/LightweightCard.kt`, "com.nuvio.tv.ui.kino.kinoKeylineStroke("],
+  ["UI details hero", `${APP}/ui/screens/detail/MetaDetailsScreen.kt`, "com.nuvio.tv.ui.kino.KinoDetailsHero("],
+  ["UI shuffle play button", `${APP}/ui/screens/detail/EpisodeShufflePreview.kt`, "com.nuvio.tv.ui.kino.KinoPlayButton("],
+  ["UI player focus memory", `${APP}/ui/screens/player/PlayerScreen.kt`, "com.nuvio.tv.ui.kino.rememberKinoPlayerFocusMemory("],
+  ["UI player focus after a panel", `${APP}/ui/screens/player/PlayerScreen.kt`, "try {\n                kinoFocus.restore("],
+  ["UI player focus after more", `${APP}/ui/screens/player/PlayerScreen.kt`, "kinoFocus.restore(playPauseFocusRequester)\n        delay(200)"],
+  ["UI player focus after more, retry", `${APP}/ui/screens/player/PlayerScreen.kt`, "\n            kinoFocus.restore(playPauseFocusRequester)\n        }"],
+  ["UI player media keys", `${APP}/ui/screens/player/PlayerScreen.kt`, "com.nuvio.tv.ui.kino.kinoPanelMediaKey("],
+  ["UI player controls", `${APP}/ui/screens/player/PlayerScreen.kt`, "com.nuvio.tv.ui.kino.KinoPlayerControlsOverlay("],
+  ["UI player seek overlay", `${APP}/ui/screens/player/PlayerScreen.kt`, "com.nuvio.tv.ui.kino.KinoSeekOverlayHost("],
+  ["UI player seek clearance", `${APP}/ui/screens/player/PlayerScreen.kt`, "com.nuvio.tv.ui.kino.kinoSeekClearance("],
+  ["UI player clock", `${APP}/ui/screens/player/PlayerScreen.kt`, "com.nuvio.tv.ui.kino.KinoPlayerClockHost("],
+  ["UI player clock edge", `${APP}/ui/screens/player/PlayerScreen.kt`, ".padding(end = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal, top = com.nuvio.tv.ui.kino.KinoSafeArea.Vertical)"],
+  ["UI player notice position", `${APP}/ui/screens/player/PlayerScreen.kt`, ".padding(start = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal, top = com.nuvio.tv.ui.kino.KinoPlayerMetrics.belowTitle("],
+  ["UI player torrent position", `${APP}/ui/screens/player/PlayerScreen.kt`, ".padding(top = com.nuvio.tv.ui.kino.KinoPlayerMetrics.belowTitle("],
+  ["UI player skip button height", `${APP}/ui/screens/player/PlayerScreen.kt`, "targetValue = com.nuvio.tv.ui.kino.KinoPlayerMetrics.floatingBottom("],
+  ["UI player skip button edge", `${APP}/ui/screens/player/PlayerScreen.kt`, ".padding(start = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal)"],
+  ["UI player next episode card", `${APP}/ui/screens/player/PlayerScreen.kt`, "bottom = com.nuvio.tv.ui.kino.KinoPlayerMetrics.floatingBottom("],
+  ["UI player overlay buttons", `${APP}/ui/screens/player/PlayerScreen.kt`, "focusedContainerColor = com.nuvio.tv.ui.kino.KinoPalette.Bone"],
+  ["UI player overlay button text", `${APP}/ui/screens/player/PlayerScreen.kt`, "focusedContentColor = com.nuvio.tv.ui.kino.KinoPalette.Ink"],
+  ["UI parental guide position", `${APP}/ui/screens/player/ParentalGuideOverlay.kt`, "com.nuvio.tv.ui.kino.KinoPlayerMetrics.BelowTitle"],
+  ["UI display mode position", `${APP}/ui/screens/player/DisplayModeOverlay.kt`, "com.nuvio.tv.ui.kino.KinoPlayerMetrics.BelowTitle"],
+];
+
+/** Upstream functions that Kino replaced: file, function, ours, hash of the text we last read. */
+export const SHADOWED = [
+  [`${APP}/ui/screens/player/PlayerScreen.kt`, "PlayerControlsOverlay", "KinoPlayerControls", "773a33cae7e22913"],
+  [`${APP}/ui/screens/player/PlayerScreen.kt`, "ControlButton", "KinoIconButton", "b2933e6975737405"],
+  [`${APP}/ui/screens/player/PlayerScreen.kt`, "ReportControlButton", "KinoPlayerControls", "f7a253f705cd3c49"],
+  [`${APP}/ui/screens/player/PlayerScreen.kt`, "ProgressBar", "KinoSeekBar", "53e1ab0e624161eb"],
+  [`${APP}/ui/screens/player/PlayerScreen.kt`, "ChapterTitle", "KinoSeekBar", "819122d521f1f941"],
+  [`${APP}/ui/screens/player/PlayerScreen.kt`, "SeekOverlay", "KinoSeekOverlay", "f4771c972df87354"],
+  [`${APP}/ui/screens/player/PlayerScreen.kt`, "SeekOverlayHost", "KinoSeekOverlayHost", "253f384f9de1a413"],
+  [`${APP}/ui/screens/player/PlayerScreen.kt`, "PlayerClockOverlay", "KinoPlayerClock", "92bf69659c2867d7"],
+  [`${APP}/ui/screens/player/PlayerScreen.kt`, "PlayerClockOverlayHost", "KinoPlayerClockHost", "3eb09088e257d3af"],
+  [`${APP}/ui/screens/detail/HeroSection.kt`, "HeroContentSection", "KinoDetailsHero", "0a968dc4cb710377"],
+  [`${APP}/ui/screens/detail/HeroSection.kt`, "PlayButton", "KinoPlayButton", "05f1f9622bfd7caa"],
+  [`${APP}/ui/screens/detail/HeroSection.kt`, "ActionIconButtonPainter", "KinoIconButton", "b470dd8a41e2293d"],
+  [`${APP}/ui/screens/detail/HeroSection.kt`, "ActionIconButton", "KinoIconButton", "7e2777c696de946b"],
+  [`${APP}/ui/screens/detail/HeroSection.kt`, "MetaInfoRow", "KinoDetailsHero", "1c0f5cce87d2834f"],
 ];
 
 const WORKFLOWS = ["android-release.yml", "platform-checks.yml", "release-please.yml", "upstream-sync.yml"];
@@ -109,6 +158,37 @@ export function missingHooks(read, hooks = HOOKS) {
   return hooks.filter(([, file, text]) => !read(file)?.includes(text)).map(([name, file]) => `lost: ${name} (${file})`);
 }
 
+/** The text of a top-level Kotlin function, from `fun name(` to its closing brace. Null when it is gone. */
+export function kotlinFunction(source, name) {
+  const start = source.search(new RegExp(`\\bfun ${name}\\(`));
+  if (start < 0) return null;
+  // Comments, strings and characters can hold braces of their own.
+  const tokens = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)+'|[(){}]/g;
+  tokens.lastIndex = start;
+  let parens = 0;
+  let braces = 0;
+  for (let match = tokens.exec(source); match; match = tokens.exec(source)) {
+    if (match[0] === "(") parens++;
+    else if (match[0] === ")") parens--;
+    // Braces inside the parameter list are default values.
+    else if (match[0] === "{" && parens === 0) braces++;
+    else if (match[0] === "}" && parens === 0 && --braces === 0) return source.slice(start, tokens.lastIndex);
+  }
+  return null;
+}
+
+export const shadowHash = (text) => createHash("sha256").update(text).digest("hex").slice(0, 16);
+
+/** Upstream functions that Kino replaced and that have changed since we last read them. */
+export function changedShadows(read, shadowed = SHADOWED) {
+  return shadowed.flatMap(([file, name, ours, hash]) => {
+    const text = kotlinFunction(read(file) ?? "", name);
+    if (text === null) return [`upstream moved or removed ${name}, which ${ours} replaces (${file})`];
+    const now = shadowHash(text);
+    return now === hash ? [] : [`upstream changed ${name} (${file}): port it to ${ours}, then set its hash to ${now}`];
+  });
+}
+
 function main() {
   const files = trackedFiles();
   const now = survey(files);
@@ -119,6 +199,7 @@ function main() {
   }
 
   const problems = missingHooks((file) => (existsSync(file) ? readFileSync(file, "utf8") : null));
+  problems.push(...changedShadows((file) => (existsSync(file) ? readFileSync(file, "utf8") : null)));
   problems.push(...unreviewed(now, JSON.parse(readFileSync(REVIEWED_FILE, "utf8"))));
   for (const file of listTrackedDeleted()) problems.push(`Kino deleted this path: ${file}`);
   for (const file of files) {
