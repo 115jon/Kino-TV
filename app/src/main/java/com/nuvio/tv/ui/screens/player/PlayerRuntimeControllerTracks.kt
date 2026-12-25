@@ -92,10 +92,10 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
                                 )
                             }
                         }
+                        matchFieldRateForInterlacedTrack(format)
                     }
                     // Extract video codec, resolution, and bitrate for stream info
-                    currentVideoCodec = CustomDefaultTrackNameProvider.formatNameFromMime(format.sampleMimeType)
-                        ?: CustomDefaultTrackNameProvider.formatNameFromMime(format.codecs)
+                    currentVideoCodec = CustomDefaultTrackNameProvider.resolveCodecName(format.sampleMimeType, format.codecs)
                     currentVideoWidth = format.width.takeIf { it > 0 }
                     currentVideoHeight = format.height.takeIf { it > 0 }
                     currentVideoBitrate = format.bitrate.takeIf { it > 0 }
@@ -153,7 +153,8 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
                             name = format.label ?: format.language ?: context.getString(com.nuvio.tv.R.string.player_track_subtitle_fallback, subtitleTracks.size + 1),
                             language = format.language,
                             trackId = format.id,
-                            codec = CustomDefaultTrackNameProvider.formatNameFromMime(format.sampleMimeType),
+                            codec = CustomDefaultTrackNameProvider.formatNameFromMime(format.sampleMimeType)
+                                ?: CustomDefaultTrackNameProvider.formatNameFromMime(format.codecs),
                             isForced = hasForcedFlag || nameHintForced || isSongsAndSigns,
                             isSelected = isSelected
                         )
@@ -165,7 +166,8 @@ internal fun PlayerRuntimeController.updateAvailableTracks(tracks: Tracks) {
 
     currentStreamHasVideoTrack = hasVideoTrack
     val effectiveVideoFormat = selectedVideoFormat ?: firstVideoFormat
-    val isHdrVideo = effectiveVideoFormat?.isHdrVideoFormat() == true
+    val isHdrVideo = effectiveVideoFormat?.isHdrVideoFormat() == true ||
+        _exoPlayer?.videoFormat?.isHdrVideoFormat() == true
     if (effectiveVideoFormat != null) {
         currentVideoTrackMimeType = effectiveVideoFormat.sampleMimeType
         currentVideoTrackCodecs = effectiveVideoFormat.codecs
@@ -436,7 +438,7 @@ internal fun PlayerRuntimeController.maybeAdjustLibassPipelineForTracks(tracks: 
 
     scope.launch {
         releasePlayer(flushPlaybackState = true, keepTorrentStream = true)
-        initializePlayer(currentStreamUrl, currentHeaders)
+        reinitializeCurrentStream()
     }
 }
 
@@ -492,6 +494,17 @@ private fun Tracks.hasSelectedAssSsaTextTrack(): Boolean {
 private val DV_PROFILE_7_CODEC = Regex("^(dvhe|dvh1|dvav|dva1)\\.0?7\\.")
 
 private val DV_CODEC_PREFIX = Regex("^(dvhe|dvh1|dvav|dva1|dav1)\\.")
+
+/**
+ * The format reaching the decoder is what is actually playing, and it can carry colour info the
+ * track formats lack (in-band SPS, segmented streams), so it settles HDR in both directions.
+ */
+internal fun PlayerRuntimeController.onVideoInputFormatForHdr(format: Format) {
+    val isHdrVideo = format.isHdrVideoFormat()
+    if (_uiState.value.isHdrVideo != isHdrVideo) {
+        _uiState.update { it.copy(isHdrVideo = isHdrVideo) }
+    }
+}
 
 /** PQ (HDR10/HDR10+), HLG or Dolby Vision video, whose bright output calls for the HDR subtitle style. */
 internal fun Format.isHdrVideoFormat(): Boolean {
@@ -1188,7 +1201,12 @@ internal fun PlayerRuntimeController.applyPersistedTrackPreference(
                 subtitleAddonRestoredByPersistedPreference = true
                 pendingRestoredAddonSubtitle = addonMatch
                 selectAddonSubtitle(addonMatch)
-                maybeRunAutomaticSubtitleSync(addonMatch) // AutoSync hook
+                // The user's own pick for this series: try it first and keep it if it fits;
+                // only when it does not, look for another same-language subtitle that does.
+                maybeRunAutomaticSubtitleSync(
+                    addonMatch,
+                    com.nuvio.tv.ui.screens.player.autosync.AutoSyncCandidateScope.SELECTED_THEN_SEARCH
+                ) // AutoSync hook
                 updatedAddonSubtitle = addonMatch
                 val shouldKeepPendingUntilMpvConfirmsSelection =
                     usingSwitchPending && isUsingMpvEngine()
@@ -2001,7 +2019,11 @@ internal fun PlayerRuntimeController.applySubtitlePreferences(preferred: String,
             // our custom logic handles track selection.
             val useForcedSubtitles = _uiState.value.subtitleStyle.useForcedSubtitles
             val shouldSuppressExoAutoSelect = useForcedSubtitles && !autoSubtitleSelected
-            if (!userDisabledSubtitles && !shouldSuppressExoAutoSelect) {
+            // Add-on sidecar and external libass subtitles render outside Media3 with TEXT disabled;
+            // re-enabling it would bring an embedded subtitle back next to them.
+            val addonRendersOutsideMedia3 =
+                isSidecarAddonSubtitleActive() || isLibassExternalAddonSubtitleActive()
+            if (!userDisabledSubtitles && !shouldSuppressExoAutoSelect && !addonRendersOutsideMedia3) {
                 builder.setTrackTypeDisabled(C.TRACK_TYPE_TEXT, false)
             }
             if (!shouldSuppressExoAutoSelect) {

@@ -95,8 +95,14 @@ jobs:
           NUVIO_RELEASE_KEY_PASSWORD=$KEY_PASSWORD
           EOF
 
-      - name: Test updater and build full release APKs
-        run: ./gradlew --no-daemon :app:testFullReleaseUnitTest --tests 'com.nuvio.tv.updater.*' :app:assembleFullRelease
+      - name: Verify Usenet Android sidecars
+        run: |
+          python3 -m unittest discover -s tests -p 'usenet_prebuilts_test.py'
+          python3 native/usenet/scripts/fetch_prebuilts.py
+          python3 native/usenet/scripts/check_prebuilts.py
+
+      - name: Test updater and Usenet and build full release APKs
+        run: ./gradlew --no-daemon :app:testFullReleaseUnitTest --tests 'com.nuvio.tv.updater.*' --tests '*Usenet*' --tests 'com.nuvio.tv.core.player.StreamFallbackSessionTest' :app:assembleFullRelease
 
       - name: Prepare release assets
         id: release-assets
