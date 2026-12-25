@@ -116,6 +116,7 @@ import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.core.build.KinoFeaturePolicy
 import com.nuvio.tv.core.sync.SetProfilePinResult
 import com.nuvio.tv.data.remote.supabase.AvatarCatalogItem
 import com.nuvio.tv.data.remote.supabase.ProfileBackgroundCatalogItem
@@ -2057,14 +2058,16 @@ internal fun EditProfileOverlay(
                                 textAlign = TextAlign.Center
                             )
 
-                            Text(
-                                text = stringResource(R.string.profile_background_member_note),
-                                modifier = Modifier.fillMaxWidth(),
-                                color = NuvioTheme.colors.TextTertiary,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Medium,
-                                textAlign = TextAlign.Center
-                            )
+                            if (KinoFeaturePolicy.upstreamWebPanelEnabled) {
+                                Text(
+                                    text = stringResource(R.string.profile_background_member_note),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    color = NuvioTheme.colors.TextTertiary,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
 
                             ProfileBackgroundPicker(
                                 backgrounds = profileBackgroundCatalog,

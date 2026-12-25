@@ -29,6 +29,7 @@ export const HOOKS = [
   ["support entry gated", `${APP}/ui/screens/settings/AboutScreen.kt`, "if (AppFeaturePolicy.supportNuvioEnabled)"],
   ["privacy link hidden", `${APP}/ui/screens/settings/AboutScreen.kt`, "if (KinoFeaturePolicy.upstreamLegalLinksEnabled)"],
   ["terms link hidden", `${APP}/ui/screens/account/AuthQrSignInScreen.kt`, "if (!KinoFeaturePolicy.upstreamLegalLinksEnabled) return"],
+  ["web panel note hidden", `${APP}/ui/screens/profile/ProfileSelectionScreen.kt`, "if (KinoFeaturePolicy.upstreamWebPanelEnabled)"],
   ["member badge hidden", `${APP}/ui/components/MemberBrandWordmark.kt`, "takeIf { KinoFeaturePolicy.memberBadgeEnabled }"],
   ["launcher artwork picker hidden", `${APP}/ui/screens/settings/ThemeSettingsScreen.kt`, "if (KinoFeaturePolicy.launcherArtworkPickerEnabled)"],
   ["supporter themes open", `${APP}/MainActivity.kt`, "KinoMemberAccess.resolveTheme("],
