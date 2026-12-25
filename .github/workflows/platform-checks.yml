@@ -42,7 +42,7 @@ jobs:
               - 'scripts/kino/**'
               - 'release/versions/**'
               - '.github/**'
-              - 'app/src/*/res/values*/**'
+              - 'app/**'
 
   android:
     needs: changes
@@ -99,5 +99,5 @@ jobs:
           BASELINE_REF: ${{ github.event.pull_request.base.sha }}
         run: node scripts/kino/release-version.mjs verify --baseline-ref="$BASELINE_REF"
 
-      - name: Check user-visible strings say Kino and Kino-deleted files stay deleted
-        run: node scripts/kino/rebrand.mjs --check
+      - name: Check identity, fork-only fixes and branding
+        run: node scripts/kino/check.mjs

@@ -16,7 +16,6 @@ concurrency:
 
 env:
   UPSTREAM_URL: https://github.com/NuvioMedia/NuvioTV.git
-  UPSTREAM_BRANCH: dev
   ISSUE_TITLE: Upstream sync needs a manual merge
 
 jobs:
@@ -41,22 +40,21 @@ jobs:
       - name: Preserve trusted Kino tools
         run: |
           tools="$RUNNER_TEMP/kino-tools"
-          mkdir -p "$tools"
-          for file in versioning.mjs release-version.mjs rebrand.mjs deleted-paths.mjs deleted-paths.txt; do
-            git show "HEAD:scripts/kino/$file" > "$tools/$file"
-          done
+          cp -r scripts/kino "$tools"
           git rev-parse HEAD > "$tools/baseline-sha"
 
-      - name: Fetch upstream
+      - name: Fetch the newest upstream release
         id: upstream
         run: |
           git remote add upstream "$UPSTREAM_URL"
-          git fetch --no-tags upstream "$UPSTREAM_BRANCH"
+          tag=$(node "$RUNNER_TEMP/kino-tools/upstream-tag.mjs" upstream)
+          git fetch --no-tags upstream "refs/tags/$tag"
           behind=$(git rev-list --count HEAD..FETCH_HEAD)
           echo "behind=$behind" >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse 'FETCH_HEAD^{commit}')" >> "$GITHUB_OUTPUT"
           if [ "$behind" -eq 0 ]; then
-            echo "main already contains upstream $UPSTREAM_BRANCH"
+            echo "main already contains upstream $tag"
           fi
 
       - name: Merge upstream into a sync branch
@@ -64,6 +62,7 @@ jobs:
         if: steps.upstream.outputs.behind != '0'
         env:
           UPSTREAM_SHA: ${{ steps.upstream.outputs.sha }}
+          UPSTREAM_TAG: ${{ steps.upstream.outputs.tag }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
@@ -74,12 +73,13 @@ jobs:
           fi
           git switch -c "$branch"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
-          git merge --no-ff --no-commit "$UPSTREAM_SHA" || true
+          git merge --no-ff --no-commit -m "Merge upstream $UPSTREAM_TAG" "$UPSTREAM_SHA" || true
           if [ ! -f "$(git rev-parse --git-path MERGE_HEAD)" ]; then
             echo "merge did not start" >&2
             exit 1
           fi
           node "$RUNNER_TEMP/kino-tools/deleted-paths.mjs" apply
+          node "$RUNNER_TEMP/kino-tools/sync-strings.mjs" --stage || true
           git diff --name-only --diff-filter=U > "$RUNNER_TEMP/conflicts.txt"
           if [ -s "$RUNNER_TEMP/conflicts.txt" ]; then
             git merge --abort
@@ -94,10 +94,11 @@ jobs:
         env:
           BEHIND: ${{ steps.upstream.outputs.behind }}
           UPSTREAM_SHA: ${{ steps.upstream.outputs.sha }}
+          UPSTREAM_TAG: ${{ steps.upstream.outputs.tag }}
         run: |
           body="$RUNNER_TEMP/issue.md"
           {
-            echo "The weekly sync could not merge \`$UPSTREAM_BRANCH\` into \`main\` automatically."
+            echo "The weekly sync could not merge upstream \`$UPSTREAM_TAG\` into \`main\` automatically."
             echo
             echo "- Upstream commits behind: **$BEHIND**"
             echo "- Upstream head: \`$UPSTREAM_SHA\`"
@@ -107,7 +108,7 @@ jobs:
             echo
             sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/conflicts.txt"
             echo
-            echo "Follow docs/operations/kino-tv.md to merge by hand."
+            echo "Follow docs/upstream-sync.md to merge by hand."
           } > "$body"
           number=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
             --jq '.[] | select(.title == env.ISSUE_TITLE) | .number' | head -n 1)
@@ -127,6 +128,9 @@ jobs:
           fi
           node "$tools/rebrand.mjs" --check
           node "$tools/release-version.mjs" verify --baseline-ref="$(cat "$tools/baseline-sha")"
+          # New upstream branding is a decision for a person, so it lands in the pull request, not here.
+          node "$tools/check.mjs" > "$RUNNER_TEMP/identity.txt" || true
+          cat "$RUNNER_TEMP/identity.txt"
 
       - name: Push the sync branch and open a pull request
         if: steps.merge.outputs.clean == 'true'
@@ -134,14 +138,25 @@ jobs:
           BRANCH: ${{ steps.merge.outputs.branch }}
           BEHIND: ${{ steps.upstream.outputs.behind }}
           UPSTREAM_SHA: ${{ steps.upstream.outputs.sha }}
+          UPSTREAM_TAG: ${{ steps.upstream.outputs.tag }}
         run: |
           auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
           git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $auth" push origin "$BRANCH"
+          {
+            echo "Merges upstream \`$UPSTREAM_TAG\` (\`$UPSTREAM_SHA\`), $BEHIND commits, without conflicts."
+            echo "Run the verify steps in docs/upstream-sync.md before merging."
+            echo
+            echo "Identity check:"
+            echo
+            echo '```'
+            head -n 100 "$RUNNER_TEMP/identity.txt"
+            echo '```'
+          } > "$RUNNER_TEMP/pr.md"
           gh pr create \
             --base main \
             --head "$BRANCH" \
-            --title "chore(sync): merge upstream $UPSTREAM_BRANCH" \
-            --body "Merges $BEHIND upstream commits up to \`$UPSTREAM_SHA\` without conflicts. Run the verify steps in docs/operations/kino-tv.md before merging."
+            --title "chore(sync): merge upstream $UPSTREAM_TAG" \
+            --body-file "$RUNNER_TEMP/pr.md"
           number=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
             --jq '.[] | select(.title == env.ISSUE_TITLE) | .number' | head -n 1)
           if [ -n "$number" ]; then
