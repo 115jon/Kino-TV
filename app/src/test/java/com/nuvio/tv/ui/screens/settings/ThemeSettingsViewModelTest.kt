@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.core.build.KinoFeaturePolicy
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
@@ -23,6 +24,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeFalse
 import org.junit.Rule
 import org.junit.Test
 
@@ -48,6 +50,7 @@ class ThemeSettingsViewModelTest {
 
     @Test
     fun nonMembersSeeAndSaveOnlySingleColorCustomThemes() = runTest {
+        assumeFalse("Kino opens these themes to everyone", KinoFeaturePolicy.supporterThemesOpen)
         val viewModel = createViewModel()
         runCurrent()
 
@@ -82,6 +85,7 @@ class ThemeSettingsViewModelTest {
 
     @Test
     fun membershipLossKeepsSavedGradientForRenewal() = runTest {
+        assumeFalse("Kino opens these themes to everyone", KinoFeaturePolicy.supporterThemesOpen)
         access.value = MemberAccess.preview(MemberTier.SUPPORTER)
         val viewModel = createViewModel()
         runCurrent()
@@ -104,6 +108,7 @@ class ThemeSettingsViewModelTest {
 
     @Test
     fun membershipLossBeforeSaveConvertsTheOldEditorDraftToOneColor() = runTest {
+        assumeFalse("Kino opens these themes to everyone", KinoFeaturePolicy.supporterThemesOpen)
         access.value = MemberAccess.preview(MemberTier.SUPPORTER)
         val viewModel = createViewModel()
         runCurrent()
