@@ -64,4 +64,5 @@ AGENTS.md
 /PR.md
 docs/*
 !docs/operations/
+!docs/upstream-sync.md
 status-page/

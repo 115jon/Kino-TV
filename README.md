@@ -28,8 +28,9 @@ cd Kino-TV
 ./gradlew :app:assembleFullRelease
 ```
 
-Kino TV is built with Kotlin, Jetpack Compose, TV Material 3 and Media3. Setup, the weekly upstream sync and the
-release process are in [docs/operations/kino-tv.md](docs/operations/kino-tv.md).
+Kino TV is built with Kotlin, Jetpack Compose, TV Material 3 and Media3. Setup and the release process are in
+[docs/operations/kino-tv.md](docs/operations/kino-tv.md), the upstream sync in
+[docs/upstream-sync.md](docs/upstream-sync.md).
 
 ## License
 

@@ -7,7 +7,7 @@ Kino TV is the Android TV app of Kino, a GPLv3 fork of NuvioMedia/NuvioTV. The p
 
 Remotes:
 
-- `origin`: upstream `https://github.com/NuvioMedia/NuvioTV.git`, branch `dev`. Fetch only, never push.
+- `origin`: upstream `https://github.com/NuvioMedia/NuvioTV.git`, release tags. Fetch only, never push.
 - `fork`: `https://github.com/115jon/Kino-TV.git`, default branch `main`. Branches, tags and releases live here.
 
 `main` started from upstream `dev` at the tag `kino-tv/fork-base`.
@@ -54,40 +54,9 @@ After each sync, check nothing new brings back support, donation, membership, Gi
 Keep `LICENSE`, `FORK_NOTICE.md` and the licenses page. Keep functional backends: Supabase, `nuvio.tv/link`, party
 links and `ServerDiscovery`.
 
-## Weekly upstream sync
+## Upstream sync
 
-`.github/workflows/upstream-sync.yml` runs Mondays 03:47 UTC and on demand. It fetches upstream `dev` and exits if
-`main` already contains it. Otherwise it creates `sync/upstream-<YYYYMMDD>` and merges:
-
-- Right after the merge it runs `scripts/kino/deleted-paths.mjs apply` from `main`, so anything listed in
-  `scripts/kino/deleted-paths.txt` that upstream changed or re-added is removed again.
-- Clean: it runs `scripts/kino/rebrand.mjs` (committing new rebranded strings), then `rebrand.mjs --check` and
-  `release-version.mjs verify`, pushes the branch and opens a PR to `main`. It closes the conflict issue if open.
-- Conflicts: it aborts and creates or updates the issue "Upstream sync needs a manual merge" with the conflicted
-  paths.
-
-Pushes made with `GITHUB_TOKEN` do not trigger other workflows, so the sync PR has no checks until you push to it
-or run the verify steps below yourself.
-
-Manual merge, with commits through the `commit` CLI only:
-
-1. `git fetch origin` and `git fetch fork`. Stop if `main` is dirty or an earlier sync PR is still open.
-2. `git tag kino-tv/pre-sync-<YYYYMMDD> main`, then branch `sync/upstream-<YYYYMMDD>` from `main`.
-3. `git config rerere.enabled true`, `git merge --no-ff --no-commit origin/dev`, then
-   `node scripts/kino/deleted-paths.mjs apply`.
-4. Resolve each conflict by reading both sides. Take upstream for feature code, translations, tests and
-   `gradle/libs.versions.toml`, then port the Kino hunk back. Keep ours for the list below.
-5. `node scripts/kino/rebrand.mjs`, then `node scripts/kino/rebrand.mjs --check` must report 0.
-6. `commit resolve --take <paths>`, `commit continue`, then push the branch and tag to `fork` and open a PR.
-
-Keep ours:
-
-- Launcher icons, banners, `app_logo*.png`, `nuvio_text.png`, `tv_banner.png`, `app_name`.
-- The Kino block in `app/build.gradle.kts`, `KinoFeaturePolicy`, the `false` flags in both `AppFeaturePolicy` files,
-  and the `android-tv-` prefix in `VersionUtils`.
-- Our workflows (`android-release`, `platform-checks`, `release-please`, `upstream-sync`), `.github/release-please/`,
-  `.github/PULL_REQUEST_TEMPLATE.md`, `release/versions/`, `scripts/kino/`, `docs/operations/`.
-- Paths in `scripts/kino/deleted-paths.txt` stay deleted. Add a path there in the same PR that deletes it.
+The process, what is ours and the known traps are in [../upstream-sync.md](../upstream-sync.md).
 
 ## Releases
 
@@ -127,15 +96,15 @@ this repository) the tag push starts the build and the dispatch is skipped.
 
 ```
 node --test scripts/kino/*.test.mjs
-node scripts/kino/rebrand.mjs --check
-node scripts/kino/deleted-paths.mjs check
+node scripts/kino/check.mjs
 node scripts/kino/release-version.mjs verify
 ./gradlew :app:testFullDebugUnitTest --tests 'com.nuvio.tv.updater.*' :app:assembleFullDebug
 ```
 
 ## Known traps
 
-- Upstream ignores `scripts/*` and `docs/`; `.gitignore` re-includes `scripts/kino/` and `docs/operations/`.
+- Upstream ignores `scripts/*` and `docs/`; `.gitignore` re-includes `scripts/kino/`, `docs/operations/` and
+  `docs/upstream-sync.md`.
 - `core.autocrlf=true` and a few files are CRLF in the index (`values-bg/strings.xml`, some raw SVGs). Check
   `git diff --stat` for whole-file churn after editing.
 - `libmpv-android` was an orphan gitlink; it stays deleted.
