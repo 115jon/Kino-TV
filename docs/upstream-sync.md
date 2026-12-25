@@ -92,8 +92,9 @@ and `PlayerSettingsDiagnosticsIsolationTest`, and one in `ContinueWatchingAiring
 UTC date is ahead of the local one (after 18:00 in US Central winter time). Three member-only theme tests are skipped,
 because Kino opens those themes.
 
-With a 4 GB Gradle heap, build the APKs in their own run with `--max-workers=1`; the universal APK ran out of memory
-with more.
+With a 4 GB Gradle heap, packaging the APKs can run out of memory after a long compile. Build them in their own run
+with `--max-workers=1` and `-XX:+UseParallelGC` in `org.gradle.jvmargs`. If it still fails, stop the daemon and run it
+again: only the packaging is left.
 
 On a real TV, from the version users have now: the in-app update to the new build with its settings kept, sign-in,
 Continue Watching, one stream with ASS subtitles (a line must vanish when it ends), Dolby Vision or HDR if the TV
