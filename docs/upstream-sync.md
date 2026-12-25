@@ -95,8 +95,11 @@ Then push the sync branch and the tag to `fork`. `main` does not move until the 
 ## Known traps
 
 - **A clean merge is not a clean brand.** 1.2.0-beta.7 added an animated Nuvio splash and beta.3 sent "Nuvio"
-  to media servers. Neither conflicted. That is why `check.mjs` lists what a person has reviewed.
+  to Plex. Neither conflicted. That is why `check.mjs` lists what a person has reviewed.
 - Upstream adds workflows. In our repository they would run with our token; `check.mjs` allows only our four.
+- The app and the sync backend move apart. Compare the RPC names and fields in `data/remote/supabase` and
+  `core/sync` with the previous tag. beta.10 sends `status` and `status_updated_at` with every library item; a
+  server that rejects them would stop all library pushes. Save one title on a TV and check it on the phone app.
 - Upstream bumps `versionCode` and `versionName` in `defaultConfig`. The Kino block overrides both, so take theirs.
 - User-Agent strings stay `NuvioTV/<version>`: add-ons match on them. The deep link scheme stays `nuvio://`.
 - Our edits change what upstream's tests assert (client names). Update the assertion in the same commit.
@@ -105,6 +108,3 @@ Then push the sync branch and the tag to `fork`. `main` does not move until the 
   cached in `app/build` and `native/usenet/prebuilt`.
 - The SDK needs platform 36 and build-tools 35.0.0. If the shared SDK lacks them, link it into a user folder and
   install them there, then point `sdk.dir` at it.
-- On Linux, `commit` may say the gpg key is locked while it is not: with `gpg.program` set to `gpg` it asks `gpg`
-  for `keyinfo`, which only `gpg-connect-agent` answers. Check with
-  `gpg-connect-agent 'keyinfo --list' /bye`; `1` after `D - -` means unlocked.
