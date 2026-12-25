@@ -1,0 +1,268 @@
+{
+  "literals": {
+    "app/src/full/java/com/nuvio/tv/core/plugin/PluginManager.kt": [
+      "\"NuvioTV/${BuildConfig.VERSION_NAME.ifBlank { \""
+    ],
+    "app/src/full/java/com/nuvio/tv/core/plugin/PluginRuntime.kt": [
+      "\" NuvioTV/${BuildConfig.VERSION_NAME.ifBlank { \""
+    ],
+    "app/src/full/java/com/nuvio/tv/core/plugin/cloudstream/ExternalExtensionLoader.kt": [
+      "\"NuvioTV/${BuildConfig.VERSION_NAME.ifBlank { \""
+    ],
+    "app/src/full/java/com/nuvio/tv/core/plugin/cloudstream/ExternalRepoParser.kt": [
+      "\"NuvioTV/${BuildConfig.VERSION_NAME.ifBlank { \""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/deeplink/DeepLinkParser.kt": [
+      "\"nuvio\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/di/NetworkModule.kt": [
+      "\"NuvioTV/$version\"",
+      "\"https://nuvio.tv/\"",
+      "\"https://placeholder.nuvio.tv/\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/di/SupabaseModule.kt": [
+      "\"NuvioTV/${BuildConfig.VERSION_NAME.ifBlank { \""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/network/RealtimeUrl.kt": [
+      "\"$socketBase/realtime/v1?nuvio_realtime=1\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/party/PartyModels.kt": [
+      "\"nuvio://party/$code\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/party/PartyRepository.kt": [
+      "\"https://nuvio.tv/party/${info.code}\"",
+      "\"nuvio://party/${info.code}\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/player/StreamAutoPlaySelector.kt": [
+      "\"nuvio://\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/server/CustomPosterWebPage.kt": [
+      "\"NuvioTV\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/server/DebridFormatterWebPage.kt": [
+      "\"NuvioTV\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/server/StreamBadgeWebPage.kt": [
+      "\"NuvioTV\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/sync/ProfileSettingsSyncService.kt": [
+      "\"nuvio_performance_mode_enabled\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/sync/SyncClientIdentity.kt": [
+      "\"nuvio-tv-\"",
+      "\"nuvio_sync_client_identity\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/torrent/TorrentDiagnostics.kt": [
+      "\"NuvioP2PDiag\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/torrent/TorrentService.kt": [
+      "\"Could not create the Nuvio Engine cache directory\"",
+      "\"Could not create the Nuvio Engine state directory\"",
+      "\"nuvio-engine\"",
+      "\"nuvio-engine/state\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/usenet/UsenetSettings.kt": [
+      "\"NuvioTV/${BuildConfig.VERSION_NAME.ifBlank { \""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/usenet/UsenetSidecar.kt": [
+      "\"libnuvio_usenet.so\""
+    ],
+    "app/src/main/java/com/nuvio/tv/core/usenet/UsenetSourceSettings.kt": [
+      "\"nuvio_usenet_sources_v1\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/local/AuthSessionNoticeDataStore.kt": [
+      "\"had_nuvio_auth\"",
+      "\"nuvio_explicit_logout\"",
+      "\"pending_nuvio_notice\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/local/PlayerSettingsDataStore.kt": [
+      "\"nuvio_performance_mode_enabled\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/mdblist/MdbListScrobbleService.kt": [
+      "\"NuvioTV\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/mdblist/OkHttpMdbListEngine.kt": [
+      "\"NuvioTV/${configuration.appVersion}\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/mediaserver/ServerCatalog.kt": [
+      "\"nuvio-server://\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/mediaserver/plex/PlexArtwork.kt": [
+      "\"nuvio-plex=\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/mediaserver/silo/SiloArtwork.kt": [
+      "\"nuvio-silo=\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/remote/ServerDiscovery.kt": [
+      "\"/.well-known/nuvio\"",
+      "\"nuvio\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/remote/dto/PlaybackIssueReportDto.kt": [
+      "\"nuvioPerformanceModeEnabled\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/repository/MembershipCheckoutRepository.kt": [
+      "\"https://nuvio.tv\"",
+      "\"https://nuvio.tv/support\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/repository/TraktLibraryService.kt": [
+      "\"${appContext.getString(com.nuvio.tv.R.string.trakt_library_error_fetch_personal_lists)} (${response.code()})\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/simkl/AndroidSimklAuthStorage.kt": [
+      "\"nuvio_simkl_auth\""
+    ],
+    "app/src/main/java/com/nuvio/tv/data/simkl/SimklApiMetadata.kt": [
+      "\"NuvioTV\"",
+      "\"nuvio\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/account/AuthQrSignInScreen.kt": [
+      "\"https://nuvio.tv/terms\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/account/ServerConnectionDialogs.kt": [
+      "\"/.well-known/nuvio\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/collection/CollectionManagementScreen.kt": [
+      "\"nuvio-collections.json\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/collection/CollectionManagementViewModel.kt": [
+      "\"nuvio-collections.json\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/NuvioExoPlayerPerformanceHelper.kt": [
+      "\"Allocator segment $DEFAULT_NUVIO_ALLOCATOR_SEGMENT_SIZE does not match the \"",
+      "\"NuvioExoPerf\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/ParallelRangeDataSource.kt": [
+      "\"nuvio_type\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerMediaSourceFactory.kt": [
+      "\"backBufferMs=${NuvioExoPlayerPerformanceHelper.backBufferMs} \"",
+      "\"maxBufferMs=${NuvioExoPlayerPerformanceHelper.maxBufferMs} \"",
+      "\"minBufferMs=${NuvioExoPlayerPerformanceHelper.minBufferMs} \"",
+      "\"nuvio_vod_cache\"",
+      "\"nuvio_vod_cache_stale_\"",
+      "\"safeNativeMb=${NuvioExoPlayerPerformanceHelper.getSafeNativeMemoryLimitMb(context)} \"",
+      "\"targetMb=${NuvioExoPlayerPerformanceHelper.targetBufferSizeMb} \""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerPlaybackNetworking.kt": [
+      "\"NuvioPlayer/1.0\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeController.kt": [
+      "\"nuvio-addon-sub:\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerInitialization.kt": [
+      "\"BUFFER_GATE: engine=exo-native-perf master=on parallelOverheadMb=$parallelOverheadMb; NuvioExoPlayerPerformanceHelper.buildLoadControl host=${url.safeHost()}\"",
+      "\"nuvioPerf=${mediaSourceFactory.nuvioPerformanceModeEnabled} \""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerRuntimeControllerTrackSelection.kt": [
+      "\"nuvio_type\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerSidecarSubtitles.kt": [
+      "\"NUVIO\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerSubtitleDataSource.kt": [
+      "\"nuvio_type=subtitle\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/AudioSpotSampler.kt": [
+      "\"NuvioAudioSyncSpots\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/AudioSubtitleSyncController.kt": [
+      "\"NuvioAsrLoad\"",
+      "\"NuvioAudioSyncAlign\"",
+      "\"NuvioAudioSyncFetch\"",
+      "\"NuvioAudioSyncReference\"",
+      "\"NuvioAudioSyncSpots\"",
+      "\"nuvio_audio_sync\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/AudioSyncDecoder.kt": [
+      "\"NuvioAudioSync\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/AudioSyncFallback.kt": [
+      "\"nuvio_audio_sync_settings\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/asr/AsrModel.kt": [
+      "\"NuvioAsrModelDownload\"",
+      "\"https://github.com/NuvioMedia/speech-models/releases/download/$ORT_VERSION/\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/asr/AsrSyncEngine.kt": [
+      "\"NuvioAsrSync\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/audiosync/asr/SharedRecognizer.kt": [
+      "\"NuvioAsrRelease\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/player/autosync/AutoSyncPreferences.kt": [
+      "\"nuvio_tv_autosync\""
+    ],
+    "app/src/main/java/com/nuvio/tv/ui/screens/settings/AboutScreen.kt": [
+      "\"https://nuvio.tv/privacy-policy\""
+    ]
+  },
+  "assets": {
+    "app/src/kino/res/drawable-nodpi/ic_splash_logo.webp": "8cb811499207147c",
+    "app/src/kino/res/raw/splash.json": "79f470dcab60bf0e",
+    "app/src/main/res/drawable-nodpi/app_logo_mark.png": "1435826c518ed382",
+    "app/src/main/res/drawable-nodpi/app_logo_wordmark.png": "78be75dfd382a1ba",
+    "app/src/main/res/drawable-nodpi/app_logo_wordmark_arctic_blue.png": "78be75dfd382a1ba",
+    "app/src/main/res/drawable-nodpi/app_logo_wordmark_gold.png": "78be75dfd382a1ba",
+    "app/src/main/res/drawable-nodpi/app_logo_wordmark_graphite.png": "78be75dfd382a1ba",
+    "app/src/main/res/drawable-nodpi/app_logo_wordmark_jade.png": "78be75dfd382a1ba",
+    "app/src/main/res/drawable-nodpi/app_logo_wordmark_rose_gold.png": "78be75dfd382a1ba",
+    "app/src/main/res/drawable-nodpi/ic_splash_logo.webp": "679aa7b8e2862141",
+    "app/src/main/res/drawable-nodpi/ic_splash_logo_arctic_blue.webp": "0e14c37b662de520",
+    "app/src/main/res/drawable-nodpi/ic_splash_logo_copper.webp": "842f0ecfc82f8849",
+    "app/src/main/res/drawable-nodpi/ic_splash_logo_emerald.webp": "e111a1cec3d7a430",
+    "app/src/main/res/drawable-nodpi/ic_splash_logo_graphite.webp": "a3d9a13aa71d6c1d",
+    "app/src/main/res/drawable-nodpi/ic_splash_logo_rose_gold.webp": "536b491efb5cdb2d",
+    "app/src/main/res/drawable-nodpi/tv_banner.png": "f5932b1765964b27",
+    "app/src/main/res/drawable/ic_launcher.png": "f6e796b3d583213e",
+    "app/src/main/res/drawable/nuvio_text.png": "0a94918abe8f2a4b",
+    "app/src/main/res/drawable/trakt_logo_wordmark.xml": "4ff864294889d6ef",
+    "app/src/main/res/drawable/tv_banner.png": "46d85252a53e2edc",
+    "app/src/main/res/mipmap-hdpi/ic_launcher.png": "e092605a843de9b9",
+    "app/src/main/res/mipmap-hdpi/ic_launcher_arctic_blue.png": "e092605a843de9b9",
+    "app/src/main/res/mipmap-hdpi/ic_launcher_copper.png": "e092605a843de9b9",
+    "app/src/main/res/mipmap-hdpi/ic_launcher_emerald.png": "e092605a843de9b9",
+    "app/src/main/res/mipmap-hdpi/ic_launcher_graphite.png": "e092605a843de9b9",
+    "app/src/main/res/mipmap-hdpi/ic_launcher_rose_gold.png": "e092605a843de9b9",
+    "app/src/main/res/mipmap-mdpi/ic_launcher.png": "2280dc7ab2b713c3",
+    "app/src/main/res/mipmap-mdpi/ic_launcher_arctic_blue.png": "2280dc7ab2b713c3",
+    "app/src/main/res/mipmap-mdpi/ic_launcher_copper.png": "2280dc7ab2b713c3",
+    "app/src/main/res/mipmap-mdpi/ic_launcher_emerald.png": "2280dc7ab2b713c3",
+    "app/src/main/res/mipmap-mdpi/ic_launcher_graphite.png": "2280dc7ab2b713c3",
+    "app/src/main/res/mipmap-mdpi/ic_launcher_rose_gold.png": "2280dc7ab2b713c3",
+    "app/src/main/res/mipmap-xhdpi/banner.png": "60c00fbdba849ebe",
+    "app/src/main/res/mipmap-xhdpi/banner_arctic_blue.png": "60c00fbdba849ebe",
+    "app/src/main/res/mipmap-xhdpi/banner_copper.png": "60c00fbdba849ebe",
+    "app/src/main/res/mipmap-xhdpi/banner_emerald.png": "60c00fbdba849ebe",
+    "app/src/main/res/mipmap-xhdpi/banner_graphite.png": "60c00fbdba849ebe",
+    "app/src/main/res/mipmap-xhdpi/banner_rose_gold.png": "60c00fbdba849ebe",
+    "app/src/main/res/mipmap-xhdpi/ic_launcher.png": "a19a1f016d44e4ce",
+    "app/src/main/res/mipmap-xhdpi/ic_launcher_arctic_blue.png": "a19a1f016d44e4ce",
+    "app/src/main/res/mipmap-xhdpi/ic_launcher_copper.png": "a19a1f016d44e4ce",
+    "app/src/main/res/mipmap-xhdpi/ic_launcher_emerald.png": "a19a1f016d44e4ce",
+    "app/src/main/res/mipmap-xhdpi/ic_launcher_graphite.png": "a19a1f016d44e4ce",
+    "app/src/main/res/mipmap-xhdpi/ic_launcher_rose_gold.png": "a19a1f016d44e4ce",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher.png": "72fc42a24f4c457c",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher_arctic_blue.png": "72fc42a24f4c457c",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher_copper.png": "72fc42a24f4c457c",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher_emerald.png": "72fc42a24f4c457c",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher_graphite.png": "72fc42a24f4c457c",
+    "app/src/main/res/mipmap-xxhdpi/ic_launcher_rose_gold.png": "72fc42a24f4c457c",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": "6e6d8826ff6800b0",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher_arctic_blue.png": "6e6d8826ff6800b0",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher_copper.png": "6e6d8826ff6800b0",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher_emerald.png": "6e6d8826ff6800b0",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher_graphite.png": "6e6d8826ff6800b0",
+    "app/src/main/res/mipmap-xxxhdpi/ic_launcher_rose_gold.png": "6e6d8826ff6800b0",
+    "app/src/main/res/raw/emby_logo.svg": "8c835981b0fe1975",
+    "app/src/main/res/raw/imdb_logo_2016.svg": "27f93b15a075b015",
+    "app/src/main/res/raw/jellyfin_logo.png": "432927013b253e16",
+    "app/src/main/res/raw/mdblist_logo.svg": "43db5d3cdd2e33a3",
+    "app/src/main/res/raw/plex_logo.svg": "c0eee38aaec4e940",
+    "app/src/main/res/raw/silo_logo.svg": "f559b58a17ba42ce",
+    "app/src/main/res/raw/splash.json": "7f803be726b8a460",
+    "app/src/main/res/raw/splash_arctic_blue.json": "f85a55dec6f9e0cb",
+    "app/src/main/res/raw/splash_copper.json": "36b42fa647006ca5",
+    "app/src/main/res/raw/splash_emerald.json": "ce8e219cf3166f07",
+    "app/src/main/res/raw/splash_graphite.json": "b5ef350afaa07b4c",
+    "app/src/main/res/raw/splash_rose_gold.json": "29cb6254550efa40"
+  }
+}
