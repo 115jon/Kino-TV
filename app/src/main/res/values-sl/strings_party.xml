@@ -4,7 +4,7 @@
     <string name="party_start_title">Glejte skupaj</string>
     <string name="party_start_description">Povabite prijatelje. Vsak predvaja iz svojih virov in ostane usklajen.</string>
     <string name="party_start_action">Začni skupni ogled</string>
-    <string name="party_sign_in_required">Za uporabo skupnih ogledov se prijavite v svoj račun Nuvio.</string>
+    <string name="party_sign_in_required">Za uporabo skupnih ogledov se prijavite v svoj račun Kino.</string>
     <string name="party_unavailable">Skupni ogledi trenutno niso na voljo.</string>
     <string name="party_experimental">Skupni ogledi so eksperimentalni in morda ne bodo delovali po pričakovanjih.</string>
     <string name="party_code_label">Koda skupnega ogleda</string>
@@ -72,7 +72,7 @@
     <string name="party_share_unavailable">Tega vira ni mogoče deliti.</string>
     <string name="party_shared_by">Delil/a: %1$s</string>
     <string name="party_invite_scan">Skenirajte s telefonom za pridružitev</string>
-    <string name="party_invite_share">Ali delite kodo. Prijatelji jo lahko vnesejo v Skupni ogled v kateri koli aplikaciji Nuvio.</string>
+    <string name="party_invite_share">Ali delite kodo. Prijatelji jo lahko vnesejo v Skupni ogled v kateri koli aplikaciji Kino.</string>
     <string name="party_invite_qr">QR koda povabila na skupni ogled</string>
     <string name="party_phone_chat_note">Za klepet odprite Skupni ogled na telefonu s tem profilom.</string>
 </resources>

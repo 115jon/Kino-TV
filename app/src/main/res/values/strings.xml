@@ -832,7 +832,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Turn off auto-switch engine on startup error to use this.</string>
     <string name="player_error_source_startup_timeout">The source did not start within %1$d seconds.</string>
     <string name="playback_release_decoder_on_background">Release decoder in background</string>
-    <string name="playback_release_decoder_on_background_sub">Free the video decoder when Nuvio goes to the background. Turn on if playback fails with a decoder error after returning to the app. The player reloads on return, also after the screensaver</string>
+    <string name="playback_release_decoder_on_background_sub">Free the video decoder when Kino goes to the background. Turn on if playback fails with a decoder error after returning to the app. The player reloads on return, also after the screensaver</string>
     <string name="playback_external_forward_subtitles">Forward subtitles to external player</string>
     <string name="playback_external_forward_subtitles_sub">Fetch subtitles in your preferred language from addons and pass them to the external player.</string>
     <string name="playback_external_send_skip_segments">Send intro and outro timestamps</string>
@@ -1862,7 +1862,7 @@
     <string name="addon_install_btn">Install</string>
     <string name="addon_install_success">Installed %1$s</string>
     <string name="addon_tracking_consent_title">Tracking addon</string>
-    <string name="addon_tracking_consent_body">%1$s is a tracking addon. Nuvio will send it your activity: what you play, pause and stop with the playback position, what you add to or remove from your library, and what you mark as watched or unwatched. This data leaves Nuvio and is handled by the addon\'s developer and the service it connects to.</string>
+    <string name="addon_tracking_consent_body">%1$s is a tracking addon. Kino will send it your activity: what you play, pause and stop with the playback position, what you add to or remove from your library, and what you mark as watched or unwatched. This data leaves Kino and is handled by the addon\'s developer and the service it connects to.</string>
     <string name="addon_tracking_consent_checkbox">I agree to share my watch activity and library with this addon</string>
     <string name="addon_tracking_consent_checked">Checked</string>
     <string name="addon_tracking_consent_unchecked">Not checked</string>

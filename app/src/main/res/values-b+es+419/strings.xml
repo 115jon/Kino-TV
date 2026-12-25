@@ -818,7 +818,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Desactiva el cambio automático de reproductor si hay un error al iniciar para usar esta opción.</string>
     <string name="player_error_source_startup_timeout">La fuente no se inició en %1$d segundos.</string>
     <string name="playback_release_decoder_on_background">Liberar el decodificador en segundo plano</string>
-    <string name="playback_release_decoder_on_background_sub">Libera el decodificador de video cuando Nuvio pasa a segundo plano. Activa esta opción si la reproducción falla con un error del decodificador al volver a la app. El reproductor se recarga al regresar, también después del protector de pantalla.</string>
+    <string name="playback_release_decoder_on_background_sub">Libera el decodificador de video cuando Kino pasa a segundo plano. Activa esta opción si la reproducción falla con un error del decodificador al volver a la app. El reproductor se recarga al regresar, también después del protector de pantalla.</string>
     <string name="playback_external_forward_subtitles">Enviar subtítulos al reproductor externo</string>
     <string name="playback_external_forward_subtitles_sub">Obtén subtítulos en tu idioma preferido desde los addons y envíalos al reproductor externo.</string>
     <string name="playback_external_send_skip_segments">Enviar marcas de tiempo de introducción y créditos finales</string>
@@ -1832,7 +1832,7 @@
     <string name="addon_install_btn">Instalar</string>
     <string name="addon_install_success">Se instaló %1$s</string>
     <string name="addon_tracking_consent_title">Addon de seguimiento</string>
-    <string name="addon_tracking_consent_body">%1$s es un addon de seguimiento. Nuvio le enviará tu actividad: lo que reproduces, pausas o detienes, incluida la posición de reproducción; lo que agregas o quitas de tu biblioteca; y lo que marcas como visto o no visto. Estos datos salen de Nuvio y los gestionan el desarrollador del addon y el servicio al que se conecta.</string>
+    <string name="addon_tracking_consent_body">%1$s es un addon de seguimiento. Kino le enviará tu actividad: lo que reproduces, pausas o detienes, incluida la posición de reproducción; lo que agregas o quitas de tu biblioteca; y lo que marcas como visto o no visto. Estos datos salen de Kino y los gestionan el desarrollador del addon y el servicio al que se conecta.</string>
     <string name="addon_tracking_consent_checkbox">Acepto compartir mi actividad de reproducción y mi biblioteca con este addon</string>
     <string name="addon_tracking_consent_checked">Marcado</string>
     <string name="addon_tracking_consent_unchecked">Sin marcar</string>

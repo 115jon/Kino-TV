@@ -2474,7 +2474,7 @@
     <string name="appearance_settings_style">Gaya Pengaturan</string>
     <string name="appearance_settings_style_subtitle">Pilih cara layar pengaturan ditampilkan</string>
     <string name="appearance_launcher_artwork">Gambar Peluncur</string>
-    <string name="appearance_launcher_artwork_subtitle">Pilih bagaimana Nuvio tampil di layar utama TV Anda</string>
+    <string name="appearance_launcher_artwork_subtitle">Pilih bagaimana Kino tampil di layar utama TV Anda</string>
     <string name="ambient_mode_title">Mode Ambien</string>
     <string name="ambient_mode_subtitle">Tampilkan gambar dari katalog Anda saat TV sedang tidak digunakan</string>
     <string name="ambient_mode_enabled_subtitle">Isi layar dengan latar belakang setelah beberapa saat tanpa input remote</string>
@@ -2490,7 +2490,7 @@
     <string name="appearance_app_icon_picker_title">Pilih Ikon &amp; Banner Aplikasi</string>
     <string name="appearance_app_icon_picker_subtitle">Setiap gaya menyertakan ikon persegi dan banner TV yang serasi</string>
     <string name="appearance_app_icon_confirmation_title">Ubah Ikon Aplikasi?</string>
-    <string name="appearance_app_icon_confirmation_message">Mengubah ke %1$s akan menutup Nuvio. Banner TV mungkin perlu mulai ulang perangkat sebelum diperbarui. Pilih OK untuk melanjutkan.</string>
+    <string name="appearance_app_icon_confirmation_message">Mengubah ke %1$s akan menutup Kino. Banner TV mungkin perlu mulai ulang perangkat sebelum diperbarui. Pilih OK untuk melanjutkan.</string>
     <string name="appearance_app_icon_change_failed">Ikon dan banner tidak dapat diubah. Silakan coba lagi.</string>
     <string name="appearance_app_icon_original">Asli</string>
     <string name="appearance_app_icon_arctic_blue">Biru Arktik</string>
@@ -2522,11 +2522,11 @@
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Digunakan untuk efek buram latar belakang. Dibuat oleh Chris Banes. Dilindungi Apache License, Version 2.0.</string>
     <string name="licenses_attributions_simkl_title">Simkl</string>
-    <string name="licenses_attributions_simkl_body">Nuvio terhubung ke Simkl untuk autentikasi akun, daftar tontonan, riwayat tontonan, progres pemutaran, dan scrobbling. Data pelacakan film, TV, dan anime disediakan oleh Simkl. Nuvio tidak berafiliasi dengan atau didukung oleh Simkl.</string>
+    <string name="licenses_attributions_simkl_body">Kino terhubung ke Simkl untuk autentikasi akun, daftar tontonan, riwayat tontonan, progres pemutaran, dan scrobbling. Data pelacakan film, TV, dan anime disediakan oleh Simkl. Kino tidak berafiliasi dengan atau didukung oleh Simkl.</string>
     <string name="licenses_attributions_premiumize_title">Premiumize</string>
-    <string name="licenses_attributions_premiumize_body">Nuvio terhubung ke Premiumize untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh Premiumize.</string>
+    <string name="licenses_attributions_premiumize_body">Kino terhubung ke Premiumize untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Kino tidak berafiliasi dengan atau didukung oleh Premiumize.</string>
     <string name="licenses_attributions_torbox_title">TorBox</string>
-    <string name="licenses_attributions_torbox_body">Nuvio terhubung ke TorBox untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh TorBox.</string>
+    <string name="licenses_attributions_torbox_body">Kino terhubung ke TorBox untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Kino tidak berafiliasi dengan atau didukung oleh TorBox.</string>
     <string name="settings_content_discovery">Konten &amp; Penemuan</string>
     <string name="settings_content_discovery_subtitle">Add-on, plugin, katalog, dan sumber penemuan</string>
     <string name="settings_content_discovery_plugins_subtitle">Kelola repositori dan penyedia stream</string>
@@ -2535,7 +2535,7 @@
     <string name="tracking_accounts_title">Akun</string>
     <string name="tracking_accounts_subtitle">Hubungkan dan kelola layanan pelacakan</string>
     <string name="tracking_sources_title">Sumber</string>
-    <string name="tracking_sources_subtitle">Pilih tempat Nuvio membaca pustaka dan progres tontonan Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
+    <string name="tracking_sources_subtitle">Pilih tempat Kino membaca pustaka dan progres tontonan Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
     <string name="tracking_trakt_features_title">Fitur Trakt</string>
     <string name="tracking_trakt_features_subtitle">Riwayat, ulasan, dan rekomendasi khusus Trakt</string>
     <string name="tracking_simkl_features_title">Fitur Simkl</string>
@@ -2552,8 +2552,8 @@
     <string name="tracking_status_connecting">Menghubungkan</string>
     <string name="tracking_finish_connection">Selesaikan persetujuan koneksi</string>
     <string name="tracking_connecting_provider">Memulai koneksi %1$s…</string>
-    <string name="tracking_watch_progress_dialog_subtitle">Pilih layanan yang dibaca Nuvio untuk melanjutkan dan Lanjutkan Menonton. Scrobbling tetap aktif untuk setiap layanan yang terhubung.</string>
-    <string name="tracking_library_source_dialog_subtitle">Pilih layanan yang dibaca Nuvio untuk Pustaka Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
+    <string name="tracking_watch_progress_dialog_subtitle">Pilih layanan yang dibaca Kino untuk melanjutkan dan Lanjutkan Menonton. Scrobbling tetap aktif untuk setiap layanan yang terhubung.</string>
+    <string name="tracking_library_source_dialog_subtitle">Pilih layanan yang dibaca Kino untuk Pustaka Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
     <string name="tracking_trakt_progress_required">Tersedia saat Trakt menjadi sumber Progres Tontonan</string>
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
@@ -2648,7 +2648,7 @@
     <string name="skip_movie_credits">Lewati Kredit</string>
     <string name="skip_to_post_credits">Lewati ke Setelah Kredit</string>
     <string name="playback_release_decoder_on_background">Lepaskan decoder di latar belakang</string>
-    <string name="playback_release_decoder_on_background_sub">Bebaskan decoder video saat Nuvio berjalan di latar belakang. Aktifkan jika pemutaran gagal dengan error decoder setelah kembali ke aplikasi. Pemutar akan memuat ulang saat kembali, juga setelah screensaver</string>
+    <string name="playback_release_decoder_on_background_sub">Bebaskan decoder video saat Kino berjalan di latar belakang. Aktifkan jika pemutaran gagal dengan error decoder setelah kembali ke aplikasi. Pemutar akan memuat ulang saat kembali, juga setelah screensaver</string>
     <string name="playback_external_forward_subtitles">Teruskan subtitle ke pemutar eksternal</string>
     <string name="playback_external_forward_subtitles_sub">Ambil subtitle dalam bahasa pilihan Anda dari add-on dan teruskan ke pemutar eksternal.</string>
     <string name="playback_external_send_skip_segments">Kirim penanda waktu intro dan outro</string>
@@ -3182,9 +3182,9 @@
     <string name="simkl_visit">Kunjungi Simkl</string>
     <string name="simkl_sync_info_action">Cara kerja sinkronisasi</string>
     <string name="simkl_sync_info_title">Cara kerja sinkronisasi Simkl</string>
-    <string name="simkl_sync_info_description">Nuvio otomatis memeriksa Simkl paling banyak sekali setiap %1$d menit. Perubahan yang dibuat melalui aplikasi lain atau situs Simkl mungkin memerlukan waktu selama itu untuk muncul.</string>
+    <string name="simkl_sync_info_description">Kino otomatis memeriksa Simkl paling banyak sekali setiap %1$d menit. Perubahan yang dibuat melalui aplikasi lain atau situs Simkl mungkin memerlukan waktu selama itu untuk muncul.</string>
     <string name="simkl_sync_info_activity">Setiap penyegaran terlebih dahulu memeriksa apakah Simkl melaporkan perubahan dan hanya mengunduh pembaruannya. Ini mengikuti aturan API Simkl, mengurangi penggunaan data yang tidak perlu, dan membantu menjaga stabilitas layanan.</string>
-    <string name="simkl_sync_info_manual">Perubahan yang dibuat di Nuvio langsung dikirim ke Simkl. Gunakan Sinkronkan sekarang kapan pun Anda ingin Nuvio memeriksa perubahan jarak jauh lebih cepat.</string>
+    <string name="simkl_sync_info_manual">Perubahan yang dibuat di Kino langsung dikirim ke Simkl. Gunakan Sinkronkan sekarang kapan pun Anda ingin Kino memeriksa perubahan jarak jauh lebih cepat.</string>
     <string name="simkl_sync_info_library_statuses">Acara yang ditempatkan di daftar Ditunda atau Dihentikan Simkl disembunyikan dari Lanjutkan Menonton. Acara tersebut tetap tersembunyi selama berada di salah satu daftar itu.</string>
     <string name="simkl_sync_info_docs">Baca panduan sinkronisasi Simkl</string>
     <string name="error_open_browser_failed">Gagal membuka browser</string>

@@ -3452,7 +3452,7 @@
     <string name="autoplay_fallback_next_source_blocked_by_engine_switch">Disattiva il cambio automatico del motore in caso di errore di avvio per usare questa opzione.</string>
     <string name="player_error_source_startup_timeout">La sorgente non è partita entro %1$d secondi.</string>
     <string name="playback_release_decoder_on_background">Rilascia il decoder in background</string>
-    <string name="playback_release_decoder_on_background_sub">Libera il decoder video quando Nuvio va in background. Attivalo se la riproduzione fallisce con un errore del decoder dopo il ritorno all\'app. Il player si ricarica al ritorno, anche dopo il salvaschermo</string>
+    <string name="playback_release_decoder_on_background_sub">Libera il decoder video quando Kino va in background. Attivalo se la riproduzione fallisce con un errore del decoder dopo il ritorno all\'app. Il player si ricarica al ritorno, anche dopo il salvaschermo</string>
     <string name="playback_exo_chapters_title">Mostra capitoli</string>
     <string name="playback_exo_chapters_sub">Leggi i capitoli dei file MKV per segnarli sulla barra di avanzamento e saltare da uno all\'altro.</string>
     <string name="playback_chapter_title_title">Mostra titolo del capitolo</string>
@@ -3544,7 +3544,7 @@
     <string name="tmdb_season_posters_title">Poster delle stagioni</string>
     <string name="tmdb_season_posters_subtitle">Poster delle stagioni da TMDB per le schede stagione nella pagina dei dettagli</string>
     <string name="addon_tracking_consent_title">Addon di tracciamento</string>
-    <string name="addon_tracking_consent_body">%1$s è un addon di tracciamento. Nuvio gli invierà la tua attività: cosa riproduci, metti in pausa e interrompi con la posizione di riproduzione, cosa aggiungi o togli dalla libreria e cosa segni come visto o non visto. Questi dati escono da Nuvio e vengono gestiti dallo sviluppatore dell\'addon e dal servizio a cui si collega.</string>
+    <string name="addon_tracking_consent_body">%1$s è un addon di tracciamento. Kino gli invierà la tua attività: cosa riproduci, metti in pausa e interrompi con la posizione di riproduzione, cosa aggiungi o togli dalla libreria e cosa segni come visto o non visto. Questi dati escono da Kino e vengono gestiti dallo sviluppatore dell\'addon e dal servizio a cui si collega.</string>
     <string name="addon_tracking_consent_checkbox">Accetto di condividere con questo addon la mia attività di visione e la mia libreria</string>
     <string name="addon_tracking_consent_checked">Selezionato</string>
     <string name="addon_tracking_consent_unchecked">Non selezionato</string>
