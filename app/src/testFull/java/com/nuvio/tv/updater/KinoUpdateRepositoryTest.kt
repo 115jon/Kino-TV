@@ -3,7 +3,6 @@ package com.nuvio.tv.updater
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.data.remote.api.GitHubReleaseApi
 import com.nuvio.tv.data.remote.dto.GitHubAssetDto
-import com.nuvio.tv.data.remote.dto.GitHubContributorDto
 import com.nuvio.tv.data.remote.dto.GitHubReleaseDto
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -33,11 +32,6 @@ class KinoUpdateRepositoryTest {
             requestedRepos += owner to repo
             return Response.success(all)
         }
-
-        override suspend fun getContributors(
-            owner: String,
-            repo: String
-        ): Response<List<GitHubContributorDto>> = Response.success(emptyList())
     }
 
     private fun asset(name: String) = GitHubAssetDto(
