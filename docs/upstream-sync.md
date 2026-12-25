@@ -86,6 +86,15 @@ python3 -m unittest discover -s tests -p 'usenet_prebuilts_test.py'
 
 Compare failing unit tests with a run on the bare upstream tag before calling one ours.
 
+At 1.2.0-beta.10 the full suite has 8 failures, all upstream's: `TraktAuthServiceTest` (2),
+`PlaybackAvailabilityViewModelTest` (2), one each in `SimklLibraryServiceTest`, `AutoSyncReliabilityAndEdgeCasesTest`
+and `PlayerSettingsDiagnosticsIsolationTest`, and one in `ContinueWatchingAiringRulesTest` that fails only while the
+UTC date is ahead of the local one (after 18:00 in US Central winter time). Three member-only theme tests are skipped,
+because Kino opens those themes.
+
+With a 4 GB Gradle heap, build the APKs in their own run with `--max-workers=1`; the universal APK ran out of memory
+with more.
+
 On a real TV, from the version users have now: the in-app update to the new build with its settings kept, sign-in,
 Continue Watching, one stream with ASS subtitles (a line must vanish when it ends), Dolby Vision or HDR if the TV
 has it, the launch splash. An emulator cannot show decoder, HDR, frame rate or updater behavior.
