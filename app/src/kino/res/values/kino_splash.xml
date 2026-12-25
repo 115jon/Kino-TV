@@ -1,0 +1,8 @@
+<resources>
+    <!-- Upstream gives each launcher artwork its own Nuvio splash. Kino has one splash for all of them. -->
+    <style name="Theme.MyApplication.Launcher.ArcticBlue" />
+    <style name="Theme.MyApplication.Launcher.Emerald" />
+    <style name="Theme.MyApplication.Launcher.RoseGold" />
+    <style name="Theme.MyApplication.Launcher.Copper" />
+    <style name="Theme.MyApplication.Launcher.Graphite" />
+</resources>

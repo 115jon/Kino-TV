@@ -392,6 +392,11 @@ val kinoVersion = Properties().apply {
     rootProject.file("release/versions/android-tv.properties").inputStream().use(::load)
 }
 
+// Kino's own resources. A flavor's resources win over src/main, so files here replace upstream's by name.
+listOf("full", "playstore").forEach { flavor ->
+    android.sourceSets.getByName(flavor).res.srcDir("src/kino/res")
+}
+
 androidComponents {
     onVariants { variant ->
         variant.applicationId.set(if (variant.debuggable) "$kinoApplicationId.debug" else kinoApplicationId)
