@@ -399,7 +399,9 @@ listOf("full", "playstore").forEach { flavor ->
 
 androidComponents {
     onVariants { variant ->
-        variant.applicationId.set(if (variant.debuggable) "$kinoApplicationId.debug" else kinoApplicationId)
+        // Not variant.debuggable: a debug build is only debuggable with -Pdebuggable=true.
+        val isTestBuild = variant.buildType == "debug" || variant.buildType == "benchmark"
+        variant.applicationId.set(if (isTestBuild) "$kinoApplicationId.debug" else kinoApplicationId)
         variant.outputs.forEach { output ->
             output.versionName.set(kinoVersion.getProperty("versionName").trim())
             output.versionCode.set(kinoVersion.getProperty("versionCode").trim().toInt())

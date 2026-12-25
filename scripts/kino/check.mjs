@@ -16,7 +16,7 @@ const APP = "app/src/main/java/com/nuvio/tv";
 /** What Kino changed inside upstream's files. A merge that drops one of these fails here, by name. */
 export const HOOKS = [
   ["application id and version", "app/build.gradle.kts", 'val kinoApplicationId = "site.x115jon.kino.tv"'],
-  ["application id is applied", "app/build.gradle.kts", "variant.applicationId.set(if (variant.debuggable)"],
+  ["application id is applied", "app/build.gradle.kts", "variant.applicationId.set(if (isTestBuild)"],
   ["version comes from release/versions", "app/build.gradle.kts", 'output.versionCode.set(kinoVersion.getProperty("versionCode")'],
   ["updater owner", "app/build.gradle.kts", 'put("GITHUB_OWNER", BuildConfigField("String", "\\"115jon\\""'],
   ["updater repository", "app/build.gradle.kts", 'put("GITHUB_REPO", BuildConfigField("String", "\\"Kino-TV\\""'],
