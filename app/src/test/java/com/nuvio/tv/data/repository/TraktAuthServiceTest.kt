@@ -7,7 +7,9 @@ import com.nuvio.tv.data.local.TraktAuthState
 import com.nuvio.tv.data.remote.api.TraktApi
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
+import io.mockk.spyk
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.Assert.assertFalse
@@ -27,12 +29,14 @@ class TraktAuthServiceTest {
         coEvery { authSessionNoticeDataStore.markTraktReconnectRequired() } returns Unit
         coEvery { traktApi.refreshToken(any()) } returns Response.error(400, "invalid_grant".toResponseBody())
 
-        val service = TraktAuthService(
+        val service = spyk(TraktAuthService(
             context = mockk<Context>(relaxed = true),
             traktApi = traktApi,
             traktAuthDataStore = traktAuthDataStore,
             authSessionNoticeDataStore = authSessionNoticeDataStore
-        )
+        ))
+        // Exercise the mocked refresh endpoint even on builds without Trakt credentials.
+        every { service.hasRequiredCredentials() } returns true
 
         assertFalse(service.refreshTokenIfNeeded(force = true))
         assertFalse(service.refreshTokenIfNeeded(force = true))
@@ -52,12 +56,14 @@ class TraktAuthServiceTest {
         coEvery { traktAuthDataStore.getCurrentState() } returns authState
         coEvery { traktApi.refreshToken(any()) } returns Response.error(503, "unavailable".toResponseBody())
 
-        val service = TraktAuthService(
+        val service = spyk(TraktAuthService(
             context = mockk<Context>(relaxed = true),
             traktApi = traktApi,
             traktAuthDataStore = traktAuthDataStore,
             authSessionNoticeDataStore = authSessionNoticeDataStore
-        )
+        ))
+        // Exercise the mocked refresh endpoint even on builds without Trakt credentials.
+        every { service.hasRequiredCredentials() } returns true
 
         assertFalse(service.refreshTokenIfNeeded(force = true))
         assertFalse(service.refreshTokenIfNeeded(force = true))
