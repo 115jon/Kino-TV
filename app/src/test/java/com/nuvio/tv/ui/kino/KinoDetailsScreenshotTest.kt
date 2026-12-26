@@ -1,6 +1,10 @@
 package com.nuvio.tv.ui.kino
 
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.height
 import androidx.compose.ui.graphics.Color
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tracking.TrackingProviderId
@@ -9,6 +13,7 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MDBListRatings
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.NextToWatch
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -62,6 +67,21 @@ class KinoDetailsScreenshotTest : KinoUiTest() {
     ) = show(fontScale = fontScale, backdrop = backdrop ?: Color.Black, grey = grey) {
         if (backdrop == null) FakeArtwork()
         hero()
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h450dp-land-xhdpi")
+    fun playFitsInAShortLazyListViewport() {
+        showHero {
+            LazyColumn {
+                item { FakeDetailsHero(ratings = fakeRatings) }
+            }
+        }
+        val play = withText("Play")
+        focus(play)
+        val bounds = play.getUnclippedBoundsInRoot()
+        assertTrue("Play clipped: $bounds", bounds.bottom <= 431.dp && bounds.height >= 48.dp)
+        picture("details_short_viewport")
     }
 
     @Test

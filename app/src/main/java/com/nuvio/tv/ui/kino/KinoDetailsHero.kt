@@ -161,7 +161,8 @@ internal fun KinoDetailsHero(
 ) {
     val context = LocalContext.current
     val type = kinoTextStyles()
-    val compact = LocalDensity.current.fontScale > COMPACT_FONT_SCALE
+    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    val compact = screenHeight < HeroHeight || LocalDensity.current.fontScale > COMPACT_FONT_SCALE
     val playRequester = playButtonFocusRequester ?: remember { FocusRequester() }
     val synopsisRequester = remember { FocusRequester() }
     var synopsisTruncated by remember(meta.id, meta.description) { mutableStateOf(false) }
@@ -204,10 +205,9 @@ internal fun KinoDetailsHero(
         animationSpec = tween(600),
         label = "kinoHeroLogoWidth"
     )
-    // A trailer fills the screen, so on taller screens the logo still sits at the bottom.
-    val screenHeight = LocalConfiguration.current.screenHeightDp.dp
+    // The lazy list measures items without a height limit. Keep Play in the viewport.
     val heroHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) maxOf(HeroHeight, screenHeight) else HeroHeight,
+        targetValue = if (isTrailerPlaying) screenHeight else minOf(HeroHeight, screenHeight),
         animationSpec = tween(600),
         label = "kinoHeroHeight"
     )

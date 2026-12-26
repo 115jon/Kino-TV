@@ -175,22 +175,22 @@ abstract class KinoUiTest {
     }
 
     /**
-     * Text stays 48 dp from the sides and 27 dp from the top and bottom (5%). A control's focus ring and
+     * Text stays 5% from the edges (48 and 27 dp at the default size). A control's focus ring and
      * growth may reach into that margin, but not past 3.5%, where a TV may crop the picture.
      */
     protected fun assertInsideSafeArea() {
-        val density = compose.density.density
+        val viewport = compose.onNode(isRoot()).fetchSemanticsNode().boundsInRoot
         val nodes = compose.onAllNodes(SemanticsMatcher("text or control") { it.isTextOrControl() }, useUnmergedTree = true)
             .fetchSemanticsNodes()
         assertTrue("nothing on screen", nodes.isNotEmpty())
         val outside = nodes.filter { node ->
             val box = node.boundsInRoot
             val share = if (node.config.contains(SemanticsActions.OnClick)) 0.035f else 0.05f
-            val side = 960f * density * share - 1f
-            val edge = 540f * density * share - 1f
+            val side = viewport.width * share - 1f
+            val edge = viewport.height * share - 1f
             !box.isEmpty && (
-                box.left < side || box.right > 960f * density - side ||
-                    box.top < edge || box.bottom > 540f * density - edge
+                box.left < side || box.right > viewport.width - side ||
+                    box.top < edge || box.bottom > viewport.height - edge
                 )
         }
         assertTrue(
