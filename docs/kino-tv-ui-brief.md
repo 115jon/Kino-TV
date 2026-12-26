@@ -9,6 +9,14 @@ Read `kino-tv-design.md` first. `P` is `app/src/main/java/com/nuvio/tv/`. Line n
 - Each is one composable called from one place, so each swaps with one line.
 - Home improves through the token hooks alone.
 
+## Applying the design after a sync
+
+Run `python3 scripts/kino/ui-hooks.py --check` to see which hooks are missing. Review any upstream changes
+to the affected functions first. Run the same command without `--check` to restore matching hooks.
+The script accepts `tokens`, `details`, `player`, `rail` or `panels` to limit the edit.
+Then run `node scripts/kino/check.mjs` to check the hooks and the upstream functions they replace.
+Compare any changed function with its Kino counterpart before refreshing its hash.
+
 ## Order of work
 
 1. Tokens and primitives (hooks T1 to T8). Compile, screenshot settings and home, fix clipping.
@@ -101,9 +109,10 @@ T8 is optional. P14 and P15 change two lines each; every other hook changes or a
 | T8 | `P/ui/components/LightweightCard.kt`, `LightweightCardVisualNode` | optional: 2 dp black keyline inside the ring |
 | P1 | `P/ui/screens/player/PlayerScreen.kt:245`, line after | `val kinoFocus = rememberKinoPlayerFocusMemory(uiState.showControls)`; move below `uiState` if it is declared later |
 | P2 | `PlayerScreen.kt:608` | `kinoFocus.restore(playPauseFocusRequester)` |
-| P3 | `PlayerScreen.kt:653` | same restore, keep `runCatching` |
-| P4 | `PlayerScreen.kt:656` | same restore |
-| P5 | `PlayerScreen.kt:876`, line before | `if (kinoPanelMediaKey(keyEvent, panelOrDialogOpen, viewModel::onEvent)) return@onKeyEvent true` |
+| P3–P5 | `PlayerScreen.kt`, Back from More | Remove the delayed focus request. The row restores More once. |
+| P5a–b | `PlayerScreen.kt`, key handler | Handle media keys before subtitle delay. Leave error and end prompts alone. |
+| P5c | `PlayerScreen.kt`, seek Up | Target the next card only while its overlay is visible. |
+| P5d | `PlayerScreen.kt`, party status | Place messages below the title while controls are visible. |
 | P6 | `PlayerScreen.kt:1373` | start 48; top 120 when controls show, else 27 |
 | P7 | `PlayerScreen.kt:1436` | `122.dp` and `30.dp` to the two `KinoPlayerMetrics` values |
 | P8 | `PlayerScreen.kt:1485` | start 48 |
@@ -119,7 +128,7 @@ T8 is optional. P14 and P15 change two lines each; every other hook changes or a
 | D1 | `P/ui/screens/detail/MetaDetailsScreen.kt:2806` | `KinoDetailsHero(` |
 | D2 | `P/ui/screens/detail/EpisodeShufflePreview.kt:156` | `KinoPlayButton(` |
 
-Also look at the overlay padded `top = lg, end = lg` at `PlayerScreen.kt:1390`. If it holds text a viewer reads, move it to 48/27 and record hook P18.
+P18 moves torrent stats inside the safe area and below the title. P19 reserves room for subtitles above the seek bar and chapter title.
 
 **Upstream drift.** `PlayerControlsOverlay` (:2907), `SeekOverlay` and its host (:3748, :3791), the clock (:3808, :3860) and `HeroContentSection` stay in place, unused. Store a hash of each function body in `check.mjs` and fail when one changes, so a new upstream button is never missed silently. Suppress unused warnings only if the build treats them as errors.
 
@@ -267,8 +276,8 @@ If bodySmall at 14 clips rows, set it to 13 in `kinoTenFoot()` for the whole app
 
 Each uses `kino-tv-design.md`, adds hooks to `check.mjs`, and ends with rest, focused, selected, German and Arabic screenshots.
 
-1. **Navigation rail.** Add `KinoRailButton` with `LegacySidebarButton`'s parameters (`P/MainActivity.kt:1912`) and swap the call at :1806. Selected: bone glyph and start mark. Focused: bone fill, ink. Do this first; the new palette makes the reversed emphasis more visible, and the selected icon turns green until it lands.
-2. **Player side panels.** 48 screen-edge padding and 27 top and bottom in each `*SidePanel.kt`; open on the current row. Check that focus returns to the opener.
+1. **Navigation rail.** `KinoRailButton` replaces the legacy drawer row. The selected route keeps its leading mark when focus moves. Test six destinations and the profile at both 540 and 450 dp high.
+2. **Player side panels.** Chapters, episodes, sources and subtitle sync use 48 dp at the screen edge and 27 dp vertically. Audio and subtitle style have separate insets. The chapter test opens on the active item and selects the next one. Verify each other panel and its return path with a remote.
 3. **Home.** 48/27 in modern, grid (`GridHome` :235) and classic (`ClassicHome` :592); `GridContinueWatchingSection.kt:136` titles to 14 sp. Layout choice, order and poster settings stay.
 4. **Settings.** `SettingsDesignSystem.kt:231`, `SettingsScreen.kt:427-431`, and the add-on manager at :457 to 48/27. Rows min 56.
 5. **Filter chips.** `P/ui/components/SourceStatusFilterChip.kt:102`: apply the chip states.

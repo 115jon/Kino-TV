@@ -66,5 +66,6 @@ docs/*
 !docs/operations/
 !docs/upstream-sync.md
 !docs/kino-tv-design.md
+!docs/kino-tv-audit.md
 !docs/kino-tv-ui-brief.md
 status-page/

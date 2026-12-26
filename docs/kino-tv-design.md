@@ -1,7 +1,8 @@
 # Kino TV design
 
-Status: decided from source on 2026-12-24. Nothing here has been rendered yet; the build step proves it with screenshots.
-Canvas 960x540 dp, seen from 3 m, driven by a D-pad. The screen-by-screen spec is in `kino-tv-ui-brief.md`.
+The details hero, player controls, navigation rail and chapter picker have been rendered in Robolectric.
+Check the remote, playback and physical overscan on a TV before release.
+Canvas 960x540 dp, seen from 3 m, driven by a D-pad. See the [screen brief](kino-tv-ui-brief.md) and [ten-foot audit](kino-tv-audit.md).
 
 ## Point of view: one lit thing
 
@@ -122,7 +123,7 @@ Every state must still read in a greyscale screenshot. Colour never carries it a
 
 **Rail and row.** Heading in the section role, 12 above the cards, first card at 48. Card gap 12. Leave 8 above and below for scale and ring. Focus keeps its column when a row is re-entered.
 
-**Navigation rail.** Selected is a bone glyph with a 3x20 bone mark at the start edge. Focused is a bone fill with ink. Open rows are 48 high.
+**Navigation rail.** Selected is a bone glyph with a 3x20 bone mark at the start edge. Focused is a bone fill with ink. Open rows are 48 high. The legacy rail starts at 48 and measures 96 closed or 240 open. Keep the profile inside the top margin without an extra spacer so six destinations fit at 450 dp high.
 
 **Chip.** Height 40, padding 16, radius 10, 14 sp. Selected shows a check and the 60% outline. Focused shows the bone fill.
 
@@ -155,8 +156,7 @@ In build order, after the two in `kino-tv-ui-brief.md`. Briefs are at the end of
 
 | Screen | Needs |
 |---|---|
-| Navigation rail | Selected is now brighter than focused; reverse it. Move items to 48 |
-| Player side panels | 48 end padding, open on the current row |
+| Player side panels | Confirm initial focus and return to the opener on a TV, including audio and subtitle dialogs |
 | Home, all three layouts | Safe area, title sizes, ring and keyline |
 | Settings | 48/27 padding, row height after the type lift |
 | Filter chips | Selected and focused look the same now |
