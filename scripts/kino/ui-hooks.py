@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put Kino's UI hooks into upstream's files.
 
-Usage, from the repository root: python3 scripts/kino/ui-hooks.py [tokens|details|player|all] [--check]
+Usage, from the repository root: python3 scripts/kino/ui-hooks.py [tokens|details|player|rail|all] [--check]
 
 Each hook swaps one exact piece of text that must occur once. A hook that is already in place is
 skipped, so the script can be run again after an upstream merge. Nothing is written unless every
@@ -204,6 +204,62 @@ HOOKS = {
          "                        hasChapterTitle = uiState.showChapterTitle && uiState.chapters.isNotEmpty()\n"
          "                    )\n"
          "                }"),
+    ],
+    "rail": [
+        ("rail imports", f"{APP}/MainActivity.kt",
+         "import com.nuvio.tv.ui.components.RewatchPromptOverlay",
+         """import com.nuvio.tv.ui.components.RewatchPromptOverlay
+import com.nuvio.tv.ui.kino.KinoPalette
+import com.nuvio.tv.ui.kino.KinoRail
+import com.nuvio.tv.ui.kino.KinoRailButton
+import com.nuvio.tv.ui.kino.KinoShape"""),
+        ("rail layout", f"{APP}/MainActivity.kt",
+         """import com.nuvio.tv.ui.theme.NuvioComponents
+import com.nuvio.tv.ui.theme.NuvioLayout
+import com.nuvio.tv.ui.theme.NuvioMotion""",
+         """import com.nuvio.tv.ui.theme.NuvioComponents
+import com.nuvio.tv.ui.theme.NuvioMotion"""),
+        ("rail dimensions", f"{APP}/MainActivity.kt",
+         """    val sidebarTokens = NuvioComponents.tokens.sidebar
+    val closedDrawerWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.legacyCollapsedWidth
+    val openDrawerWidth = sidebarTokens.legacyExpandedWidth
+    val openDrawerItemWidth = sidebarTokens.itemWidth""",
+         """    val closedDrawerWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else KinoRail.ClosedWidth
+    val openDrawerWidth = KinoRail.OpenWidth
+    val openDrawerItemWidth = KinoRail.OpenRowWidth"""),
+        ("rail safe area", f"{APP}/MainActivity.kt",
+         "                        .padding(NuvioTheme.spacing.card.outer)",
+         "                        .padding(KinoRail.Padding)"),
+        ("rail collapsed width", f"{APP}/MainActivity.kt",
+         "                        targetValue = if (isExpanded) openDrawerItemWidth else NuvioTheme.sizes.avatars.md,",
+         "                        targetValue = if (isExpanded) openDrawerItemWidth else KinoRail.ClosedRowWidth,"),
+        ("rail top gap", f"{APP}/MainActivity.kt",
+         "                            Spacer(modifier = Modifier.height(30.dp))",
+         "                            // Keep the header above all six routes on a 450 dp screen."),
+        ("rail profile shape", f"{APP}/MainActivity.kt",
+         "                                val profileItemShape = NuvioTheme.shapes.navItem",
+         "                                val profileItemShape = KinoShape.Control"),
+        ("rail profile fill", f"{APP}/MainActivity.kt",
+         "                                val profileBgColor = if (isProfileFocused) NuvioTheme.colors.FocusBackground else Color.Transparent",
+         "                                val profileBgColor = if (isProfileFocused) KinoPalette.Bone else Color.Transparent"),
+        ("rail profile height", f"{APP}/MainActivity.kt",
+         "                                            .height(sidebarTokens.itemHeight)",
+         "                                            .height(KinoRail.RowHeight)"),
+        ("rail profile text", f"{APP}/MainActivity.kt",
+         "                                            color = if (isProfileFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,",
+         "                                            color = if (isProfileFocused) KinoPalette.Ink else KinoPalette.TextSecondary,"),
+        ("rail route", f"{APP}/MainActivity.kt",
+         "                                LegacySidebarButton(",
+         "                                KinoRailButton("),
+        ("rail alignment", f"{APP}/MainActivity.kt",
+         """                                        .width(itemWidth)
+                                        .offset(x = NuvioTheme.spacing.md)
+                                )""",
+         """                                        .width(itemWidth)
+                                )"""),
+        ("rail content inset", f"{APP}/MainActivity.kt",
+         "                NuvioLayout.tokens.sidebarContentOffset",
+         "                KinoRail.ContentInset"),
     ],
 }
 

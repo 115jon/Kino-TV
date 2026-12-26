@@ -192,6 +192,10 @@ import com.nuvio.tv.ui.components.LocalLandscapePosterMode
 import com.nuvio.tv.ui.components.LocalAlwaysBackdropWithLogo
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.components.RewatchPromptOverlay
+import com.nuvio.tv.ui.kino.KinoPalette
+import com.nuvio.tv.ui.kino.KinoRail
+import com.nuvio.tv.ui.kino.KinoRailButton
+import com.nuvio.tv.ui.kino.KinoShape
 import com.nuvio.tv.ui.navigation.LocalNavViewModelStoreOwner
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
@@ -202,7 +206,6 @@ import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import com.nuvio.tv.ui.screens.addon.EssentialAddonSetupScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
 import com.nuvio.tv.ui.theme.NuvioComponents
-import com.nuvio.tv.ui.theme.NuvioLayout
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioRadii
@@ -1632,10 +1635,9 @@ private fun LegacySidebarScaffold(
         drawerState.setValue(DrawerValue.Closed)
     }
 
-    val sidebarTokens = NuvioComponents.tokens.sidebar
-    val closedDrawerWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.legacyCollapsedWidth
-    val openDrawerWidth = sidebarTokens.legacyExpandedWidth
-    val openDrawerItemWidth = sidebarTokens.itemWidth
+    val closedDrawerWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else KinoRail.ClosedWidth
+    val openDrawerWidth = KinoRail.OpenWidth
+    val openDrawerItemWidth = KinoRail.OpenRowWidth
 
     val focusManager = LocalFocusManager.current
     val isRtl = isRtlLayout()
@@ -1706,7 +1708,7 @@ private fun LegacySidebarScaffold(
                             translationX = -(1f - legacySidebarPresence) * 80.dp.toPx()
                         }
                         .background(NuvioTheme.colors.Background)
-                        .padding(NuvioTheme.spacing.card.outer)
+                        .padding(KinoRail.Padding)
                         .selectableGroup()
                         .onFocusChanged { drawerHasFocus = it.hasFocus }
                         .onPreviewKeyEvent { keyEvent ->
@@ -1725,7 +1727,7 @@ private fun LegacySidebarScaffold(
                 ) {
                     val isExpanded = drawerValue == DrawerValue.Open
                     val itemWidth by animateDpAsState(
-                        targetValue = if (isExpanded) openDrawerItemWidth else NuvioTheme.sizes.avatars.md,
+                        targetValue = if (isExpanded) openDrawerItemWidth else KinoRail.ClosedRowWidth,
                         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast, easing = NuvioMotion.tokens.easings.standard),
                         label = "legacySidebarItemWidth"
                     )
@@ -1736,16 +1738,16 @@ private fun LegacySidebarScaffold(
                                 .align(Alignment.TopStart)
                                 .fillMaxWidth()
                         ) {
-                            Spacer(modifier = Modifier.height(30.dp))
+                            // Keep the header above all six routes on a 450 dp screen.
                             if (showProfileSelector && activeProfileName.isNotEmpty()) {
                                 var isProfileFocused by remember { mutableStateOf(false) }
-                                val profileItemShape = NuvioTheme.shapes.navItem
+                                val profileItemShape = KinoShape.Control
                                 val profileLeadingInset = NuvioTheme.spacing.lg + NuvioTheme.spacing.xxs
                                 val profileAvatarSize = NuvioTheme.sizes.sidebar.leadingVisual
                                 val profileLabelStart = 60.dp
                                 val profileGapAfterAvatar =
                                     (profileLabelStart - profileLeadingInset - profileAvatarSize).coerceAtLeast(NuvioTheme.spacing.none)
-                                val profileBgColor = if (isProfileFocused) NuvioTheme.colors.FocusBackground else Color.Transparent
+                                val profileBgColor = if (isProfileFocused) KinoPalette.Bone else Color.Transparent
                                 Box(
                                     modifier = Modifier.fillMaxWidth(),
                                     contentAlignment = Alignment.Center
@@ -1753,7 +1755,7 @@ private fun LegacySidebarScaffold(
                                     Row(
                                         modifier = Modifier
                                             .width(itemWidth)
-                                            .height(sidebarTokens.itemHeight)
+                                            .height(KinoRail.RowHeight)
                                             .background(color = profileBgColor, shape = profileItemShape)
                                             .onFocusChanged { isProfileFocused = it.isFocused }
                                             .clickable {
@@ -1774,7 +1776,7 @@ private fun LegacySidebarScaffold(
                                         Spacer(modifier = Modifier.width(profileGapAfterAvatar))
                                         Text(
                                             text = activeProfileName,
-                                            color = if (isProfileFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+                                            color = if (isProfileFocused) KinoPalette.Ink else KinoPalette.TextSecondary,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                             textAlign = TextAlign.Start,
@@ -1803,7 +1805,7 @@ private fun LegacySidebarScaffold(
                     ) {
                         drawerItems.forEach { item ->
                             key(item.route) {
-                                LegacySidebarButton(
+                                KinoRailButton(
                                     label = item.label,
                                     iconRes = item.iconRes,
                                     icon = item.icon,
@@ -1824,7 +1826,6 @@ private fun LegacySidebarScaffold(
                                         drawerItemFocusRequesters.getValue(item.route)
                                     )
                                         .width(itemWidth)
-                                        .offset(x = NuvioTheme.spacing.md)
                                 )
                         }
                     }
@@ -1839,7 +1840,7 @@ private fun LegacySidebarScaffold(
             targetValue = if (sidebarCollapsed) {
                 NuvioTheme.spacing.none
             } else {
-                NuvioLayout.tokens.sidebarContentOffset
+                KinoRail.ContentInset
             },
             animationSpec = tween(NuvioMotion.tokens.durations.medium),
             label = "rootContentInset"

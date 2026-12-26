@@ -80,10 +80,15 @@ export const HOOKS = [
   ["UI player overlay button text", `${APP}/ui/screens/player/PlayerScreen.kt`, "focusedContentColor = com.nuvio.tv.ui.kino.KinoPalette.Ink"],
   ["UI parental guide position", `${APP}/ui/screens/player/ParentalGuideOverlay.kt`, "com.nuvio.tv.ui.kino.KinoPlayerMetrics.BelowTitle"],
   ["UI display mode position", `${APP}/ui/screens/player/DisplayModeOverlay.kt`, "com.nuvio.tv.ui.kino.KinoPlayerMetrics.BelowTitle"],
+  ["UI rail button", `${APP}/MainActivity.kt`, "KinoRailButton("],
+  ["UI rail safe area", `${APP}/MainActivity.kt`, ".padding(KinoRail.Padding)"],
+  ["UI rail content inset", `${APP}/MainActivity.kt`, "KinoRail.ContentInset"],
+  ["UI profile focus", `${APP}/MainActivity.kt`, "if (isProfileFocused) KinoPalette.Bone"],
 ];
 
 /** Upstream functions that Kino replaced: file, function, ours, hash of the text we last read. */
 export const SHADOWED = [
+  [`${APP}/MainActivity.kt`, "LegacySidebarButton", "KinoRailButton", "2621d76850a8450d"],
   [`${APP}/ui/screens/player/PlayerScreen.kt`, "PlayerControlsOverlay", "KinoPlayerControls", "773a33cae7e22913"],
   [`${APP}/ui/screens/player/PlayerScreen.kt`, "ControlButton", "KinoIconButton", "b2933e6975737405"],
   [`${APP}/ui/screens/player/PlayerScreen.kt`, "ReportControlButton", "KinoPlayerControls", "f7a253f705cd3c49"],
