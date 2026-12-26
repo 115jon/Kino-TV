@@ -1626,14 +1626,16 @@ internal fun CreateProfileOverlay(
                         textAlign = TextAlign.Center
                     )
 
-                    Text(
-                        text = stringResource(R.string.profile_custom_avatar_web_panel_note),
-                        modifier = Modifier.fillMaxWidth(),
-                        color = NuvioTheme.colors.TextTertiary,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium,
-                        textAlign = TextAlign.Center
-                    )
+                    if (KinoFeaturePolicy.upstreamWebPanelEnabled) {
+                        Text(
+                            text = stringResource(R.string.profile_custom_avatar_web_panel_note),
+                            modifier = Modifier.fillMaxWidth(),
+                            color = NuvioTheme.colors.TextTertiary,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            textAlign = TextAlign.Center
+                        )
+                    }
 
                     if (avatarCatalog.isNotEmpty()) {
                         AvatarPickerGrid(
@@ -1987,14 +1989,16 @@ internal fun EditProfileOverlay(
                                 textAlign = TextAlign.Center
                             )
 
-                            Text(
-                                text = stringResource(R.string.profile_custom_avatar_web_panel_note),
-                                modifier = Modifier.fillMaxWidth(),
-                                color = NuvioTheme.colors.TextTertiary,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Medium,
-                                textAlign = TextAlign.Center
-                            )
+                            if (KinoFeaturePolicy.upstreamWebPanelEnabled) {
+                                Text(
+                                    text = stringResource(R.string.profile_custom_avatar_web_panel_note),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    color = NuvioTheme.colors.TextTertiary,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    textAlign = TextAlign.Center
+                                )
+                            }
 
                             if (avatarCatalog.isNotEmpty()) {
                                 AvatarPickerGrid(
@@ -2374,11 +2378,11 @@ private fun ProfilePinOverlay(
                 lineHeight = 24.sp
             )
 
-            if (state is ProfilePinOverlayState.Unlock ||
+            val verifyingPin = state is ProfilePinOverlayState.Unlock ||
                 state is ProfilePinOverlayState.VerifyCurrentForChange ||
                 state is ProfilePinOverlayState.VerifyCurrentForRemove ||
                 state is ProfilePinOverlayState.VerifyCurrentForDelete
-            ) {
+            if (KinoFeaturePolicy.upstreamWebPanelEnabled && verifyingPin) {
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
                     text = stringResource(R.string.profile_pin_overlay_forgot_hint),

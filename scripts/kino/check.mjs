@@ -31,7 +31,8 @@ export const HOOKS = [
   ["support entry gated", `${APP}/ui/screens/settings/AboutScreen.kt`, "if (AppFeaturePolicy.supportNuvioEnabled)"],
   ["privacy link hidden", `${APP}/ui/screens/settings/AboutScreen.kt`, "if (KinoFeaturePolicy.upstreamLegalLinksEnabled)"],
   ["terms link hidden", `${APP}/ui/screens/account/AuthQrSignInScreen.kt`, "if (!KinoFeaturePolicy.upstreamLegalLinksEnabled) return"],
-  ["web panel note hidden", `${APP}/ui/screens/profile/ProfileSelectionScreen.kt`, "if (KinoFeaturePolicy.upstreamWebPanelEnabled)"],
+  ["profile web panel notes hidden", `${APP}/ui/screens/profile/ProfileSelectionScreen.kt`, "if (KinoFeaturePolicy.upstreamWebPanelEnabled)", 3],
+  ["web PIN reset hint hidden", `${APP}/ui/screens/profile/ProfileSelectionScreen.kt`, "if (KinoFeaturePolicy.upstreamWebPanelEnabled && verifyingPin)"],
   ["member badge hidden", `${APP}/ui/components/MemberBrandWordmark.kt`, "takeIf { KinoFeaturePolicy.memberBadgeEnabled }"],
   ["launcher artwork picker hidden", `${APP}/ui/screens/settings/ThemeSettingsScreen.kt`, "if (KinoFeaturePolicy.launcherArtworkPickerEnabled)"],
   ["supporter themes open", `${APP}/MainActivity.kt`, "KinoMemberAccess.resolveTheme("],
@@ -108,7 +109,9 @@ export function unreviewed(now, reviewed) {
 }
 
 export function missingHooks(read, hooks = HOOKS) {
-  return hooks.filter(([, file, text]) => !read(file)?.includes(text)).map(([name, file]) => `lost: ${name} (${file})`);
+  return hooks
+    .filter(([, file, text, count = 1]) => (read(file) ?? "").split(text).length - 1 < count)
+    .map(([name, file]) => `lost: ${name} (${file})`);
 }
 
 function main() {

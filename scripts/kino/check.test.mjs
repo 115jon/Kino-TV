@@ -26,6 +26,12 @@ test("reports new text and new, changed and missing images", () => {
   assert.deepEqual(unreviewed(reviewed, reviewed), []);
 });
 
+test("reports a missing guard even when other instances remain", () => {
+  const hooks = [["notes", "profile", "guard", 3]];
+  assert.deepEqual(missingHooks(() => "guard guard guard", hooks), []);
+  assert.deepEqual(missingHooks(() => "guard guard", hooks), ["lost: notes (profile)"]);
+});
+
 test("names a hook that a merge dropped, also when its file is gone", () => {
   const hooks = [["kept", "a", "x"], ["dropped", "a", "y"], ["moved", "b", "x"]];
   assert.deepEqual(missingHooks((file) => (file === "a" ? "x" : null), hooks), ["lost: dropped (a)", "lost: moved (b)"]);
