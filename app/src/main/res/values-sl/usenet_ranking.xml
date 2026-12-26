@@ -52,7 +52,7 @@
     <string name="usenet_ranking_unmatched">Brez poimenovanega razreda kakovosti</string>
     <string name="usenet_ranking_score">Točke</string>
     <string name="usenet_ranking_import_export">Uvoz / izvoz profila</string>
-    <string name="usenet_ranking_import_hint">Delite izvorne profile Nuvio brez gesel ponudnikov ali ključev indekserjev. Uvoz naloži osnutek; preglejte in pritisnite Shrani za uveljavitev.</string>
+    <string name="usenet_ranking_import_hint">Delite izvorne profile Kino brez gesel ponudnikov ali ključev indekserjev. Uvoz naloži osnutek; preglejte in pritisnite Shrani za uveljavitev.</string>
     <string name="usenet_ranking_export">Izvozi</string>
     <string name="usenet_ranking_import">Uvozi</string>
     <string name="usenet_ranking_imported">Profil je uvožen kot osnutek. Oglejte si predogled ali pritisnite Shrani za uveljavitev.</string>

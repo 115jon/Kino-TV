@@ -2120,7 +2120,7 @@
     <string name="library_delete_subtitle">Това премахва списъка и всички елементи от списъка от Trakt.</string>
     <string name="library_delete_confirm">Изтриване</string>
     <string name="library_source_local">ЛОКАЛЕН</string>
-    <string name="library_source_nuvio">НУВИО</string>
+    <string name="library_source_nuvio">KINO</string>
     <string name="library_source_trakt">ТРАКТ</string>
     <string name="library_source_saved">Запазено</string>
     <string name="library_source_cloud">Облак</string>

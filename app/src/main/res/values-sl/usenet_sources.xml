@@ -13,7 +13,7 @@
     <string name="usenet_sources_title">Vgrajeni viri Usenet</string>
     <string name="usenet_builtin_enabled">Išči po vgrajenih indekserjih</string>
     <string name="usenet_builtin_description">Poiščite NZB-je in jih predvajajte neposredno prek svojih ponudnikov. Poverilnice ostanejo v tej napravi, v tem profilu.</string>
-    <string name="usenet_notice_body">Nuvio se poveže z vašimi indekserji in ponudniki Usenet neposredno iz te naprave z vašimi lastnimi računi. Nič ne gre prek strežnika Nuvio ali deljenega strežnika.\n\n• Vaši indekserji in ponudniki vidijo IP naslov te naprave, tako kot pri kateri koli drugi aplikaciji doma.\n• Ključi API in prijave ostanejo v tej napravi, v tem profilu.\n• Vsako iskanje porabi zahteve API pri vsakem omogočenem indekserju. Za indekserje z nizkimi omejitvami nastavite nižjo prioriteto in vklopite Išči po nižjih prioritetah samo kot rezervo.\n• Vsak indekser in ponudnik še vedno uveljavlja svoja pravila in omejitve.</string>
+    <string name="usenet_notice_body">Kino se poveže z vašimi indekserji in ponudniki Usenet neposredno iz te naprave z vašimi lastnimi računi. Nič ne gre prek strežnika Kino ali deljenega strežnika.\n\n• Vaši indekserji in ponudniki vidijo IP naslov te naprave, tako kot pri kateri koli drugi aplikaciji doma.\n• Ključi API in prijave ostanejo v tej napravi, v tem profilu.\n• Vsako iskanje porabi zahteve API pri vsakem omogočenem indekserju. Za indekserje z nizkimi omejitvami nastavite nižjo prioriteto in vklopite Išči po nižjih prioritetah samo kot rezervo.\n• Vsak indekser in ponudnik še vedno uveljavlja svoja pravila in omejitve.</string>
     <string name="usenet_notice_turn_on">Vklopi</string>
     <string name="usenet_add_provider">Dodaj ponudnika NNTP</string>
     <string name="usenet_add_indexer">Dodaj indekser Newznab</string>
@@ -34,7 +34,7 @@
     <string name="usenet_addon_name_template">Predloga oznake rezultata</string>
     <string name="usenet_addon_name_insert_variable">Vstavi spremenljivko</string>
     <string name="usenet_addon_name_preview">Primer predogleda: %1$s</string>
-    <string name="usenet_indexer_variable_custom_name">Ime, ki ste ga vnesli v Nuvio</string>
+    <string name="usenet_indexer_variable_custom_name">Ime, ki ste ga vnesli v Kino</string>
     <string name="usenet_indexer_variable_name">Ime, ki ga sporoči indekser ali NZBHydra2</string>
     <string name="usenet_indexer_variable_aggregator">NZBHydra2, kadar je posredoval rezultat</string>
     <string name="usenet_indexer_variable_host">Ime gostitelja indekserja ali agregatorja</string>
@@ -182,9 +182,9 @@
     <string name="usenet_sources_save_error">Virov Usenet ni bilo mogoče naložiti ali shraniti. Preverite shrambo naprave in poskusite znova.</string>
     <string name="usenet_user_agent">User-Agent</string>
     <string name="usenet_search_user_agent">User-Agent za iskanje/API</string>
-    <string name="usenet_search_user_agent_description">Kako se Nuvio predstavi pri iskanjih na indekserjih, preverjanju zmogljivosti in preizkusih povezave. Spremenite samo, če indekser zahteva drugega.</string>
+    <string name="usenet_search_user_agent_description">Kako se Kino predstavi pri iskanjih na indekserjih, preverjanju zmogljivosti in preizkusih povezave. Spremenite samo, če indekser zahteva drugega.</string>
     <string name="usenet_download_user_agent">User-Agent za prenos NZB</string>
-    <string name="usenet_download_user_agent_description">Kako se Nuvio predstavi pri prenosu datotek NZB. Lastni User-Agent indekserja ali dodatka ima prednost. Spremenite samo, če indekser zahteva drugega.</string>
+    <string name="usenet_download_user_agent_description">Kako se Kino predstavi pri prenosu datotek NZB. Lastni User-Agent indekserja ali dodatka ima prednost. Spremenite samo, če indekser zahteva drugega.</string>
     <string name="usenet_user_agent_default">%1$s (privzeto)</string>
     <string name="usenet_user_agent_invalid">Uporabite navadno besedilo v eni vrstici, do 256 znakov.</string>
     <string name="usenet_user_agent_reset">Ponastavi na privzeto</string>

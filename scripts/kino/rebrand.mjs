@@ -5,7 +5,8 @@ import { pathToFileURL } from "node:url";
 
 import { applyDeletions, listTrackedDeleted } from "./deleted-paths.mjs";
 
-export const STRING_FILES = /^app\/src\/[^/]+\/res\/values[^/]*\/[^/]*strings[^/]*\.xml$/;
+// Android accepts strings in any values XML, including usenet_sources.xml.
+export const STRING_FILES = /^app\/src\/[^/]+\/res\/values(?:-[^/]+)?\/[^/]+\.xml$/;
 
 export const KEEP_NAMES = [
   /^about_supporters_contributors/,
@@ -20,6 +21,8 @@ export const KEEP_NAMES = [
 const RULES = [
   [/\bNuvio Mobile\b/g, "Kino"],
   [/Nuvio/g, "Kino"],
+  [/NUV[Iİ]O|НУВИО/g, "KINO"],
+  [/ந[ுூ]வியோ/g, "கினோ"],
 ];
 
 const URLS = /((?:https?|nuvio):\/\/\S+|[\w.-]*nuvio\.tv\S*)/i;
@@ -46,7 +49,8 @@ export function rebrandXml(source) {
   const hits = [];
   const output = source.replace(ELEMENT, (element, kind, name, body, offset) => {
     if (KEEP_NAMES.some((rule) => rule.test(name))) return element;
-    const next = rewriteBody(body);
+    // Keep the launcher name consistent even where translators spell it in a local script.
+    const next = name === "app_name" ? (body.endsWith(" Debug") ? "Kino Debug" : "Kino") : rewriteBody(body);
     if (next === body) return element;
     const line = source.slice(0, offset).split("\n").length;
     hits.push({ line, name, text: body.trim().slice(0, 120) });

@@ -58,13 +58,27 @@ test("is idempotent", () => {
   assert.equal(rebrandXml(once).hits.length, 0);
 });
 
-test("targets the TV app string resources only", () => {
+test("keeps the launcher name consistent and preserves debug builds", () => {
+  for (const [label, expected] of [["நுவியோ", "Kino"], ["Nuvio Debug", "Kino Debug"], ["Kino Debug", "Kino Debug"]]) {
+    assert.equal(rebrandXml(`<string name="app_name">${label}</string>`).output, `<string name="app_name">${expected}</string>`);
+  }
+});
+
+test("brands notices and translated labels without changing non-string resources", () => {
+  const source = '<string name="usenet_notice_body">Nuvio connects</string><string name="library_source_nuvio">NUVIO</string><style name="Nuvio"/>';
+  assert.equal(rebrandXml(source).output, '<string name="usenet_notice_body">Kino connects</string><string name="library_source_nuvio">KINO</string><style name="Nuvio"/>');
+  assert.equal(rebrandXml('<string name="welcome">நூவியோவிற்கு</string>').output, '<string name="welcome">கினோவிற்கு</string>');
+});
+
+test("targets all TV app values files regardless of filename", () => {
   assert.ok(STRING_FILES.test("app/src/main/res/values/strings.xml"));
   assert.ok(STRING_FILES.test("app/src/main/res/values-tr/strings.xml"));
   assert.ok(STRING_FILES.test("app/src/main/res/values/strings_party.xml"));
   assert.ok(STRING_FILES.test("app/src/debug/res/values/strings.xml"));
   assert.ok(STRING_FILES.test("app/src/main/res/values-b+es+419/strings_servers.xml"));
-  assert.ok(!STRING_FILES.test("app/src/main/res/values/themes.xml"));
+  assert.ok(STRING_FILES.test("app/src/main/res/values/usenet_sources.xml"));
+  assert.ok(STRING_FILES.test("app/src/main/res/values-fr/usenet_ranking.xml"));
+  assert.ok(!STRING_FILES.test("app/src/main/res/drawable/strings.xml"));
   assert.ok(!STRING_FILES.test("app/src/main/java/com/nuvio/tv/MainActivity.kt"));
   assert.ok(!STRING_FILES.test("ffmpeg-decoder-downmix/src/main/res/values/strings.xml"));
 });
