@@ -21,6 +21,8 @@ export const HOOKS = [
   ["updater owner", "app/build.gradle.kts", 'put("GITHUB_OWNER", BuildConfigField("String", "\\"115jon\\""'],
   ["updater repository", "app/build.gradle.kts", 'put("GITHUB_REPO", BuildConfigField("String", "\\"Kino-TV\\""'],
   ["Kino resources overlay", "app/build.gradle.kts", 'res.srcDir("src/kino/res")'],
+  ["updates only on production builds", "app/src/full/java/com/nuvio/tv/core/build/AppFeaturePolicy.kt", "inAppUpdatesEnabled: Boolean = !BuildConfig.IS_DEBUG_BUILD"],
+  ["manual updates respect build policy", "app/src/full/java/com/nuvio/tv/updater/UpdateViewModel.kt", "if (!AppFeaturePolicy.inAppUpdatesEnabled) return"],
   ["updater reads android-tv- tags", `${APP}/updater/VersionUtils.kt`, 'removePrefix("android-tv-")'],
   ["updater prefers the Kino APK", "app/src/full/java/com/nuvio/tv/updater/AbiSelector.kt", 'KINO_APK_PREFIX = "Kino-TV-"'],
   ["support pages off (full)", "app/src/full/java/com/nuvio/tv/core/build/AppFeaturePolicy.kt", "supportNuvioEnabled: Boolean = false"],

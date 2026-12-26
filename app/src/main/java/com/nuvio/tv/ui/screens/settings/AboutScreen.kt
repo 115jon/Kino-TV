@@ -78,6 +78,9 @@ fun AboutSettingsContent(
     val aboutScrollState = rememberScrollState()
     var firstRowFocused by remember { mutableStateOf(false) }
     val firstRowModifier = Modifier.onFocusChanged { firstRowFocused = it.isFocused }
+    val firstActionModifier = firstRowModifier.then(
+        if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+    )
     val defaultBringIntoViewSpec = LocalBringIntoViewSpec.current
     val aboutBringIntoViewSpec = remember(aboutScrollState, defaultBringIntoViewSpec) {
         @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
@@ -151,14 +154,7 @@ fun AboutSettingsContent(
                                 title = stringResource(R.string.about_privacy_policy),
                                 subtitle = stringResource(R.string.about_privacy_policy_subtitle),
                                 trailingIcon = Icons.AutoMirrored.Filled.OpenInNew,
-                                modifier = if (!AppFeaturePolicy.inAppUpdatesEnabled) {
-                                    firstRowModifier.then(
-                                        if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester)
-                                        else Modifier
-                                    )
-                                } else {
-                                    Modifier
-                                },
+                                modifier = if (!AppFeaturePolicy.inAppUpdatesEnabled) firstActionModifier else Modifier,
                                 onClick = {
                                     val intent = Intent(
                                         Intent.ACTION_VIEW,
@@ -181,6 +177,9 @@ fun AboutSettingsContent(
                                 title = stringResource(R.string.about_licenses_attributions),
                                 subtitle = stringResource(R.string.about_licenses_attributions_subtitle),
                                 trailingIcon = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                modifier = if (!AppFeaturePolicy.inAppUpdatesEnabled && !KinoFeaturePolicy.upstreamLegalLinksEnabled) {
+                                    firstActionModifier
+                                } else Modifier,
                                 onClick = onNavigateToLicensesAttributions
                             )
                         }
