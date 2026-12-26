@@ -79,7 +79,7 @@ internal fun ChaptersSidePanel(
             .clip(RoundedCornerShape(topStart = NuvioTheme.spacing.lg, bottomStart = NuvioTheme.spacing.lg))
             .background(NuvioTheme.colors.BackgroundElevated)
     ) {
-        Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {
+        Column(modifier = Modifier.padding(com.nuvio.tv.ui.kino.KinoPlayerMetrics.PanelPadding)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -162,21 +162,21 @@ private fun ChapterItem(
                         Icon(
                             imageVector = Icons.Default.PlayArrow,
                             contentDescription = stringResource(R.string.cd_current),
-                            tint = NuvioTheme.colors.Primary,
+                            tint = NuvioTheme.colors.TextPrimary,
                             modifier = Modifier.size(20.dp)
                         )
                     } else {
                         Text(
                             text = number.toString(),
                             style = MaterialTheme.typography.labelLarge,
-                            color = NuvioTheme.extendedColors.textTertiary
+                            color = NuvioTheme.colors.TextSecondary
                         )
                     }
                 }
                 Text(
                     text = chapter.title ?: stringResource(R.string.player_chapter_number, number),
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (isCurrent) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,
+                    color = NuvioTheme.colors.TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -184,7 +184,7 @@ private fun ChapterItem(
                 Text(
                     text = formatTime(chapter.startMs),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = NuvioTheme.extendedColors.textSecondary
+                    color = NuvioTheme.colors.TextSecondary
                 )
             }
             if (progress != null && remainingMs != null) {
@@ -205,13 +205,13 @@ private fun ChapterItem(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(progress)
-                                .background(NuvioTheme.colors.Primary)
+                                .background(com.nuvio.tv.ui.kino.kinoProgressBrush())
                         )
                     }
                     Text(
                         text = stringResource(R.string.player_chapter_remaining, formatTime(remainingMs)),
                         style = MaterialTheme.typography.bodySmall,
-                        color = NuvioTheme.extendedColors.textTertiary
+                        color = NuvioTheme.colors.TextSecondary
                     )
                 }
             }

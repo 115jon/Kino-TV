@@ -102,7 +102,7 @@ internal fun SubtitleSyncSidePanel(
             }
             .focusGroup()
     ) {
-        Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {
+        Column(modifier = Modifier.padding(com.nuvio.tv.ui.kino.KinoPlayerMetrics.PanelPadding)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,

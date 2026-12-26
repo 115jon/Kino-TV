@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.kino
 
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -37,6 +38,15 @@ internal object KinoMotion {
 
 /** Distances from the bottom edge of the screen unless named otherwise. */
 internal object KinoPlayerMetrics {
+    // All four end-aligned panels mirror this padding in RTL. The style editor is top-centred.
+    val PanelPadding = PaddingValues(
+        start = 24.dp, end = KinoSafeArea.Horizontal,
+        top = KinoSafeArea.Vertical, bottom = KinoSafeArea.Vertical
+    )
+    val AudioPadding = PaddingValues(
+        start = KinoSafeArea.Horizontal, end = KinoSafeArea.Horizontal, top = 28.dp, bottom = 64.dp
+    )
+
     val FloatingBottomWithControls = 156.dp
     val FloatingBottom = 36.dp
 

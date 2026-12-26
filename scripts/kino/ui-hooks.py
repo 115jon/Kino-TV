@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Put Kino's UI hooks into upstream's files.
 
-Usage, from the repository root: python3 scripts/kino/ui-hooks.py [tokens|details|player|rail|all] [--check]
+Usage, from the repository root: python3 scripts/kino/ui-hooks.py [tokens|details|player|rail|panels|all] [--check]
 
 Each hook swaps one exact piece of text that must occur once. A hook that is already in place is
 skipped, so the script can be run again after an upstream merge. Nothing is written unless every
@@ -260,6 +260,48 @@ import com.nuvio.tv.ui.theme.NuvioMotion"""),
         ("rail content inset", f"{APP}/MainActivity.kt",
          "                NuvioLayout.tokens.sidebarContentOffset",
          "                KinoRail.ContentInset"),
+    ],
+    "panels": [
+        ("AudioSelectionOverlay padding", f"{APP}/ui/screens/player/AudioSelectionOverlay.kt",
+         "        contentPadding = PaddingValues(start = 44.dp, end = 44.dp, top = 28.dp, bottom = 64.dp)",
+         "        contentPadding = com.nuvio.tv.ui.kino.KinoPlayerMetrics.AudioPadding"),
+        ("ChaptersSidePanel padding", f"{APP}/ui/screens/player/ChaptersSidePanel.kt",
+         "        Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {",
+         "        Column(modifier = Modifier.padding(com.nuvio.tv.ui.kino.KinoPlayerMetrics.PanelPadding)) {"),
+        ("ChaptersSidePanel playing icon", f"{APP}/ui/screens/player/ChaptersSidePanel.kt",
+         "                            tint = NuvioTheme.colors.Primary,",
+         "                            tint = NuvioTheme.colors.TextPrimary,"),
+        ("ChaptersSidePanel number", f"{APP}/ui/screens/player/ChaptersSidePanel.kt",
+         "                            color = NuvioTheme.extendedColors.textTertiary",
+         "                            color = NuvioTheme.colors.TextSecondary"),
+        ("ChaptersSidePanel title", f"{APP}/ui/screens/player/ChaptersSidePanel.kt",
+         "                    color = if (isCurrent) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,",
+         "                    color = NuvioTheme.colors.TextPrimary,"),
+        ("ChaptersSidePanel time", f"{APP}/ui/screens/player/ChaptersSidePanel.kt",
+         """                    style = MaterialTheme.typography.bodyMedium,
+                    color = NuvioTheme.extendedColors.textSecondary""",
+         """                    style = MaterialTheme.typography.bodyMedium,
+                    color = NuvioTheme.colors.TextSecondary"""),
+        ("ChaptersSidePanel progress", f"{APP}/ui/screens/player/ChaptersSidePanel.kt",
+         "                                .background(NuvioTheme.colors.Primary)",
+         "                                .background(com.nuvio.tv.ui.kino.kinoProgressBrush())"),
+        ("ChaptersSidePanel remaining time", f"{APP}/ui/screens/player/ChaptersSidePanel.kt",
+         """                        style = MaterialTheme.typography.bodySmall,
+                        color = NuvioTheme.extendedColors.textTertiary""",
+         """                        style = MaterialTheme.typography.bodySmall,
+                        color = NuvioTheme.colors.TextSecondary"""),
+        ("EpisodesSidePanel padding", f"{APP}/ui/screens/player/EpisodesSidePanel.kt",
+         "        Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {",
+         "        Column(modifier = Modifier.padding(com.nuvio.tv.ui.kino.KinoPlayerMetrics.PanelPadding)) {"),
+        ("StreamSourcesSidePanel padding", f"{APP}/ui/screens/player/StreamSourcesSidePanel.kt",
+         "        Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {",
+         "        Column(modifier = Modifier.padding(com.nuvio.tv.ui.kino.KinoPlayerMetrics.PanelPadding)) {"),
+        ("SubtitleStyleSidePanel padding", f"{APP}/ui/screens/player/SubtitleStyleSidePanel.kt",
+         "            .padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg, top = 22.dp, bottom = 10.dp)",
+         "            .padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg, top = com.nuvio.tv.ui.kino.KinoSafeArea.Vertical, bottom = 10.dp)"),
+        ("SubtitleSyncSidePanel padding", f"{APP}/ui/screens/player/SubtitleSyncSidePanel.kt",
+         "        Column(modifier = Modifier.padding(NuvioTheme.spacing.xl)) {",
+         "        Column(modifier = Modifier.padding(com.nuvio.tv.ui.kino.KinoPlayerMetrics.PanelPadding)) {"),
     ],
 }
 

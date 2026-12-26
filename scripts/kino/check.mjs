@@ -84,6 +84,11 @@ export const HOOKS = [
   ["UI rail safe area", `${APP}/MainActivity.kt`, ".padding(KinoRail.Padding)"],
   ["UI rail content inset", `${APP}/MainActivity.kt`, "KinoRail.ContentInset"],
   ["UI profile focus", `${APP}/MainActivity.kt`, "if (isProfileFocused) KinoPalette.Bone"],
+  ...["Chapters", "Episodes", "StreamSources", "SubtitleSync"].map((panel) => [
+    `UI ${panel} safe area`, `${APP}/ui/screens/player/${panel}SidePanel.kt`, "com.nuvio.tv.ui.kino.KinoPlayerMetrics.PanelPadding",
+  ]),
+  ["UI audio safe area", `${APP}/ui/screens/player/AudioSelectionOverlay.kt`, "com.nuvio.tv.ui.kino.KinoPlayerMetrics.AudioPadding"],
+  ["UI subtitle style top", `${APP}/ui/screens/player/SubtitleStyleSidePanel.kt`, "top = com.nuvio.tv.ui.kino.KinoSafeArea.Vertical"],
 ];
 
 /** Upstream functions that Kino replaced: file, function, ours, hash of the text we last read. */

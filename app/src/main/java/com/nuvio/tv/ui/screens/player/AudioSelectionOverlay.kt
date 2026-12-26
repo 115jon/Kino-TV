@@ -173,7 +173,7 @@ internal fun AudioSelectionOverlay(
         onDismiss = onDismiss,
         modifier = modifier,
         captureKeys = false,
-        contentPadding = PaddingValues(start = 44.dp, end = 44.dp, top = 28.dp, bottom = 64.dp)
+        contentPadding = com.nuvio.tv.ui.kino.KinoPlayerMetrics.AudioPadding
     ) {
         Column(
             modifier = Modifier
