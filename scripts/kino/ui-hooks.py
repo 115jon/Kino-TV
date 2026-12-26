@@ -16,6 +16,18 @@ COLORS = f"{APP}/ui/theme/ThemeColors.kt"
 PRIMITIVES = f"{APP}/ui/theme/PrimitiveTokens.kt"
 PLAYER = f"{APP}/ui/screens/player/PlayerScreen.kt"
 
+PANEL_STATE = """                val panelOrDialogOpen = uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showPartyPanel ||
+                        uiState.showChaptersPanel ||
+                        uiState.showAudioOverlay || uiState.showSubtitleOverlay ||
+                        uiState.showSubtitleStylePanel || (uiState.showSpeedDialog || uiState.showDiscTitlesDialog) ||
+                        uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog ||
+                        uiState.showMoreDialog ||
+                        shouldConfirmNextEpisodeOnEnd ||
+                        uiState.postPlayMode is PostPlayMode.StillWatching ||
+                        postPlayRecommendationState.isVisible ||
+                        uiState.error != null
+"""
+
 # (name, file, old text, new text). Each new text must be unique too: finding it is what tells the
 # script that the hook is already in place.
 HOOKS = {
@@ -76,22 +88,68 @@ HOOKS = {
         ("P2 focus after a panel", PLAYER,
          "            try {\n                playPauseFocusRequester.requestFocus()\n",
          "            try {\n                kinoFocus.restore(playPauseFocusRequester)\n"),
-        ("P3 focus after more", PLAYER,
-         "        runCatching { playPauseFocusRequester.requestFocus() }\n        delay(200)",
-         "        kinoFocus.restore(playPauseFocusRequester)\n        delay(200)"),
-        ("P4 focus after more, retry", PLAYER,
-         "            playPauseFocusRequester.requestFocusAfterFrames(frames = 0)\n        }",
-         "            kinoFocus.restore(playPauseFocusRequester)\n        }"),
-        ("P5 media keys over a panel", PLAYER,
-         "                if (panelOrDialogOpen) return@onKeyEvent false",
-         "                // Kino: the end-of-playback prompts and the error screen still get no media keys.\n"
-         "                val kinoPanelOpen = panelOrDialogOpen && uiState.error == null &&\n"
-         "                        uiState.postPlayMode !is PostPlayMode.StillWatching &&\n"
-         "                        !shouldConfirmNextEpisodeOnEnd && !postPlayRecommendationState.isVisible\n"
-         f"                if ({UI}.kinoPanelMediaKey(keyEvent, kinoPanelOpen, viewModel::onEvent)) {{\n"
-         "                    return@onKeyEvent true\n"
-         "                }\n"
-         "                if (panelOrDialogOpen) return@onKeyEvent false"),
+        ("P3 drop deferred focus flag", PLAYER,
+         """    var restoreStreamInfoFocus by remember { mutableStateOf(false) }
+    var focusPlayAfterMoreBack by remember { mutableStateOf(false) }
+    var hideControlsAfterStreamInfo by remember { mutableStateOf(false) }""",
+         """    var restoreStreamInfoFocus by remember { mutableStateOf(false) }
+    var hideControlsAfterStreamInfo by remember { mutableStateOf(false) }"""),
+        ("P4 let the row restore More", PLAYER,
+         "            focusPlayAfterMoreBack = true",
+         "            // Kino PlayerButtonRow restores More once when the page changes."),
+        ("P5 remove delayed focus retry", PLAYER,
+         """            restoreStreamInfoFocus = false
+        }
+    }
+    val moreDialogOpen by rememberUpdatedState(uiState.showMoreDialog)
+    val controlsVisibleForMoreBack by rememberUpdatedState(uiState.showControls)
+    val playerHasError by rememberUpdatedState(uiState.error != null)
+    LaunchedEffect(focusPlayAfterMoreBack) {
+        if (!focusPlayAfterMoreBack) return@LaunchedEffect
+        runCatching { playPauseFocusRequester.requestFocus() }
+        delay(200)
+        if (!moreDialogOpen && controlsVisibleForMoreBack && !playerHasError) {
+            playPauseFocusRequester.requestFocusAfterFrames(frames = 0)
+        }
+        focusPlayAfterMoreBack = false
+    }
+
+    val transparentLetterbox = uiState.transparentLetterbox &&""",
+         """            restoreStreamInfoFocus = false
+        }
+    }
+    val transparentLetterbox = uiState.transparentLetterbox &&"""),
+        ("P5a media keys before subtitle delay", PLAYER,
+         "                // KEY_UP confirm for Sync Line is consumed in onPreviewKeyEvent so it still",
+         """                // Route media keys before the subtitle delay overlay consumes other keys.
+""" + PANEL_STATE + """                // Kino: the end-of-playback prompts and the error screen still get no media keys.
+                val kinoPanelOpen = panelOrDialogOpen && uiState.error == null &&
+                        uiState.postPlayMode !is PostPlayMode.StillWatching &&
+                        !shouldConfirmNextEpisodeOnEnd && !postPlayRecommendationState.isVisible
+                if (com.nuvio.tv.ui.kino.kinoPanelMediaKey(keyEvent, kinoPanelOpen, viewModel::onEvent)) {
+                    return@onKeyEvent true
+                }
+
+                // KEY_UP confirm for Sync Line is consumed in onPreviewKeyEvent so it still"""),
+        ("P5b leave other keys to panels", PLAYER,
+         """                    }
+                }
+
+                // When a side panel or dialog is open, let it handle all keys
+""" + PANEL_STATE + """                if (panelOrDialogOpen) return@onKeyEvent false""",
+         """                    }
+                }
+
+                if (panelOrDialogOpen) return@onKeyEvent false"""),
+        ("P5c only focus a visible next card", PLAYER,
+         "uiState.postPlayMode is PostPlayMode.AutoPlay -> nextEpisodeFocusRequester",
+         "postPlayOverlayMode is PostPlayMode.AutoPlay -> nextEpisodeFocusRequester"),
+        ("P5d party status clears title", PLAYER,
+         """                    .padding(top = 28.dp)
+                    .then(playerControlsDim)""",
+         """                    .padding(horizontal = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal)
+                    .padding(top = com.nuvio.tv.ui.kino.KinoPlayerMetrics.belowTitle(uiState.showControls))
+                    .then(playerControlsDim)"""),
         ("P6 top left notice", PLAYER,
          ".padding(start = NuvioTheme.spacing.xl, top = NuvioTheme.spacing.xl)",
          f".padding(start = {UI}.KinoSafeArea.Horizontal, top = {UI}.KinoPlayerMetrics.belowTitle(uiState.showControls))"),

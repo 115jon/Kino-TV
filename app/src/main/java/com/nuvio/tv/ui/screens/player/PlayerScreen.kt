@@ -256,7 +256,6 @@ fun PlayerScreen(
     val postPlayRecommendationPlayerWindowFocusRequester = remember { FocusRequester() }
     var skipButtonActuallyVisible by remember { mutableStateOf(false) }
     var restoreStreamInfoFocus by remember { mutableStateOf(false) }
-    var focusPlayAfterMoreBack by remember { mutableStateOf(false) }
     var hideControlsAfterStreamInfo by remember { mutableStateOf(false) }
     val nextEpisodeFocusRequester = remember { FocusRequester() }
     var subtitleDelayFocusTarget by remember { mutableStateOf(SubtitleDelayFocusTarget.SLIDER) }
@@ -388,7 +387,7 @@ fun PlayerScreen(
         } else if (uiState.showPauseOverlay) {
             viewModel.onEvent(PlayerEvent.OnDismissPauseOverlay)
         } else if (uiState.showMoreDialog) {
-            focusPlayAfterMoreBack = true
+            // Kino PlayerButtonRow restores More once when the page changes.
             viewModel.onEvent(PlayerEvent.OnDismissMoreDialog)
         } else if (uiState.showSubtitleTimingDialog) {
             viewModel.onEvent(PlayerEvent.OnDismissSubtitleTimingDialog)
@@ -646,19 +645,6 @@ fun PlayerScreen(
             restoreStreamInfoFocus = false
         }
     }
-    val moreDialogOpen by rememberUpdatedState(uiState.showMoreDialog)
-    val controlsVisibleForMoreBack by rememberUpdatedState(uiState.showControls)
-    val playerHasError by rememberUpdatedState(uiState.error != null)
-    LaunchedEffect(focusPlayAfterMoreBack) {
-        if (!focusPlayAfterMoreBack) return@LaunchedEffect
-        kinoFocus.restore(playPauseFocusRequester)
-        delay(200)
-        if (!moreDialogOpen && controlsVisibleForMoreBack && !playerHasError) {
-            kinoFocus.restore(playPauseFocusRequester)
-        }
-        focusPlayAfterMoreBack = false
-    }
-
     val transparentLetterbox = uiState.transparentLetterbox &&
         uiState.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER
     DisposableEffect(transparentLetterbox) {
@@ -753,6 +739,25 @@ fun PlayerScreen(
                 true
             }
             .onKeyEvent { keyEvent ->
+                // Route media keys before the subtitle delay overlay consumes other keys.
+                val panelOrDialogOpen = uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showPartyPanel ||
+                        uiState.showChaptersPanel ||
+                        uiState.showAudioOverlay || uiState.showSubtitleOverlay ||
+                        uiState.showSubtitleStylePanel || (uiState.showSpeedDialog || uiState.showDiscTitlesDialog) ||
+                        uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog ||
+                        uiState.showMoreDialog ||
+                        shouldConfirmNextEpisodeOnEnd ||
+                        uiState.postPlayMode is PostPlayMode.StillWatching ||
+                        postPlayRecommendationState.isVisible ||
+                        uiState.error != null
+                // Kino: the end-of-playback prompts and the error screen still get no media keys.
+                val kinoPanelOpen = panelOrDialogOpen && uiState.error == null &&
+                        uiState.postPlayMode !is PostPlayMode.StillWatching &&
+                        !shouldConfirmNextEpisodeOnEnd && !postPlayRecommendationState.isVisible
+                if (com.nuvio.tv.ui.kino.kinoPanelMediaKey(keyEvent, kinoPanelOpen, viewModel::onEvent)) {
+                    return@onKeyEvent true
+                }
+
                 // KEY_UP confirm for Sync Line is consumed in onPreviewKeyEvent so it still
                 // runs after focus moves into the timing dialog.
                 if (uiState.showSubtitleDelayOverlay) {
@@ -863,24 +868,6 @@ fun PlayerScreen(
                     }
                 }
 
-                // When a side panel or dialog is open, let it handle all keys
-                val panelOrDialogOpen = uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showPartyPanel ||
-                        uiState.showChaptersPanel ||
-                        uiState.showAudioOverlay || uiState.showSubtitleOverlay ||
-                        uiState.showSubtitleStylePanel || (uiState.showSpeedDialog || uiState.showDiscTitlesDialog) ||
-                        uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog ||
-                        uiState.showMoreDialog ||
-                        shouldConfirmNextEpisodeOnEnd ||
-                        uiState.postPlayMode is PostPlayMode.StillWatching ||
-                        postPlayRecommendationState.isVisible ||
-                        uiState.error != null
-                // Kino: the end-of-playback prompts and the error screen still get no media keys.
-                val kinoPanelOpen = panelOrDialogOpen && uiState.error == null &&
-                        uiState.postPlayMode !is PostPlayMode.StillWatching &&
-                        !shouldConfirmNextEpisodeOnEnd && !postPlayRecommendationState.isVisible
-                if (com.nuvio.tv.ui.kino.kinoPanelMediaKey(keyEvent, kinoPanelOpen, viewModel::onEvent)) {
-                    return@onKeyEvent true
-                }
                 if (panelOrDialogOpen) return@onKeyEvent false
 
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_UP) {
@@ -1599,7 +1586,7 @@ fun PlayerScreen(
                 reportCodeVisible = reportCodeVisible,
                 progressBarUpFocusRequester = when {
                     skipButtonActuallyVisible -> skipIntroFocusRequester
-                    uiState.postPlayMode is PostPlayMode.AutoPlay -> nextEpisodeFocusRequester
+                    postPlayOverlayMode is PostPlayMode.AutoPlay -> nextEpisodeFocusRequester
                     else -> null
                 },
                 onPlayPause = { viewModel.onEvent(PlayerEvent.OnPlayPause) },
@@ -1721,7 +1708,8 @@ fun PlayerScreen(
                 },
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = 28.dp)
+                    .padding(horizontal = com.nuvio.tv.ui.kino.KinoSafeArea.Horizontal)
+                    .padding(top = com.nuvio.tv.ui.kino.KinoPlayerMetrics.belowTitle(uiState.showControls))
                     .then(playerControlsDim)
             )
         }

@@ -4,6 +4,7 @@ import android.view.KeyEvent
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertIsFocused
 import com.nuvio.tv.R
@@ -75,6 +76,29 @@ class KinoPlayerFocusTest : KinoUiTest() {
         press(Key.DirectionUp)
         press(Key.DirectionUp)
         assertEquals(listOf("hide"), stage.calls.toList())
+    }
+
+    @Test
+    fun upFromSeekFallsBackWhenTheNextCardHasGone() {
+        val stage = showPlayer(KinoPlayerStage(upRequester = FocusRequester()))
+        focus(named(R.string.cd_seek_bar))
+        press(Key.DirectionUp)
+        assertEquals(listOf("hide"), stage.calls.toList())
+    }
+
+    @Test
+    fun leavingMoreAfterPlayDoesNotStealFocusBack() {
+        val stage = showPlayer()
+        focus(named(R.string.cd_more_actions))
+        press(Key.DirectionCenter)
+        press(Key.DirectionLeft)
+        press(Key.DirectionCenter)
+        stage.state = stage.state.copy(showMoreDialog = false)
+        compose.waitForIdle()
+        named(R.string.cd_more_actions).assertIsFocused()
+        press(Key.DirectionLeft)
+        compose.mainClock.advanceTimeBy(300)
+        named(R.string.party_title).assertIsFocused()
     }
 
     @Test

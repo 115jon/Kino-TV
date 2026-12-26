@@ -16,7 +16,8 @@ internal class KinoPlayerStage(
     timeline: PlaybackTimelineState = fakeTimeline,
     private val badges: List<StreamBadge> = fakeBadges,
     private val party: Boolean = true,
-    private val partyActive: Boolean = false
+    private val partyActive: Boolean = false,
+    private val upRequester: FocusRequester? = null
 ) {
     var state by mutableStateOf(state)
     var timeline by mutableStateOf(timeline)
@@ -38,7 +39,7 @@ internal class KinoPlayerStage(
             playPauseFocusRequester = play,
             progressBarFocusRequester = seekBar,
             streamInfoFocusRequester = streamInfo,
-            progressBarUpFocusRequester = null,
+            progressBarUpFocusRequester = upRequester,
             onPlayPause = { calls += "playPause" },
             onPlayNextEpisode = { calls += "next" },
             onSeekPreview = { calls += if (it > 0) "forward" else "back" },

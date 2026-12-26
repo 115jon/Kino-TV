@@ -274,11 +274,10 @@ private fun KinoSeekBand(
                             true
                         }
                         keyCode == AndroidKeyEvent.KEYCODE_DPAD_UP -> {
-                            if (upFocusRequester != null) {
-                                runCatching { upFocusRequester.requestFocus() }
-                            } else {
-                                onUpKey()
-                            }
+                            // The next-episode card can leave composition as More opens.
+                            val moved = upFocusRequester != null &&
+                                runCatching { upFocusRequester.requestFocus() }.getOrDefault(false)
+                            if (!moved) onUpKey()
                             true
                         }
                         else -> false
