@@ -1,6 +1,5 @@
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.core.build.KinoFeaturePolicy
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
@@ -22,9 +21,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
-import org.junit.Assume.assumeFalse
 import org.junit.Rule
 import org.junit.Test
 
@@ -49,21 +46,20 @@ class ThemeSettingsViewModelTest {
     }
 
     @Test
-    fun nonMembersSeeAndSaveOnlySingleColorCustomThemes() = runTest {
-        assumeFalse("Kino opens these themes to everyone", KinoFeaturePolicy.supporterThemesOpen)
+    fun nonMembersSeeAndSaveAllGradientStops() = runTest {
         val viewModel = createViewModel()
         runCurrent()
 
         assertTrue(AppTheme.CUSTOM in viewModel.uiState.value.availableThemes)
         assertEquals(AppTheme.CUSTOM, viewModel.uiState.value.selectedTheme)
-        assertEquals(solid, viewModel.uiState.value.customThemeColors)
-        assertFalse(viewModel.uiState.value.customThemeGradientEnabled)
+        assertEquals(gradient, viewModel.uiState.value.customThemeColors)
+        assertTrue(viewModel.uiState.value.customThemeGradientEnabled)
 
         viewModel.onEvent(ThemeSettingsEvent.SaveCustomTheme(gradient))
         runCurrent()
 
-        coVerify(exactly = 1) { store.setCustomTheme(solid) }
-        assertEquals(ThemeSelection(AppTheme.CUSTOM, solid), selection.value)
+        coVerify(exactly = 1) { store.setCustomTheme(gradient) }
+        assertEquals(ThemeSelection(AppTheme.CUSTOM, gradient), selection.value)
     }
 
     @Test
@@ -84,8 +80,7 @@ class ThemeSettingsViewModelTest {
     }
 
     @Test
-    fun membershipLossKeepsSavedGradientForRenewal() = runTest {
-        assumeFalse("Kino opens these themes to everyone", KinoFeaturePolicy.supporterThemesOpen)
+    fun membershipLossKeepsTheSavedGradientVisible() = runTest {
         access.value = MemberAccess.preview(MemberTier.SUPPORTER)
         val viewModel = createViewModel()
         runCurrent()
@@ -94,8 +89,8 @@ class ThemeSettingsViewModelTest {
         runCurrent()
 
         assertEquals(AppTheme.CUSTOM, viewModel.uiState.value.selectedTheme)
-        assertEquals(solid, viewModel.uiState.value.customThemeColors)
-        assertFalse(viewModel.uiState.value.customThemeGradientEnabled)
+        assertEquals(gradient, viewModel.uiState.value.customThemeColors)
+        assertTrue(viewModel.uiState.value.customThemeGradientEnabled)
         assertEquals(gradient, selection.value.customColors)
 
         access.value = MemberAccess.preview(MemberTier.SUPPORTER_PLUS)
@@ -107,8 +102,7 @@ class ThemeSettingsViewModelTest {
     }
 
     @Test
-    fun membershipLossBeforeSaveConvertsTheOldEditorDraftToOneColor() = runTest {
-        assumeFalse("Kino opens these themes to everyone", KinoFeaturePolicy.supporterThemesOpen)
+    fun membershipLossBeforeSavePreservesAllDraftColors() = runTest {
         access.value = MemberAccess.preview(MemberTier.SUPPORTER)
         val viewModel = createViewModel()
         runCurrent()
@@ -117,15 +111,16 @@ class ThemeSettingsViewModelTest {
         viewModel.onEvent(ThemeSettingsEvent.SaveCustomTheme(gradient))
         runCurrent()
 
-        coVerify(exactly = 1) { store.setCustomTheme(solid) }
-        coVerify(exactly = 0) { store.setCustomTheme(gradient) }
+        coVerify(exactly = 1) { store.setCustomTheme(gradient) }
+        coVerify(exactly = 0) { store.setCustomTheme(solid) }
     }
 
     @Test
-    fun membershipChangesUpdateEditorModeEvenWhenColorsAndEntitlementsStayTheSame() = runTest {
+    fun membershipChangesKeepTheGradientEditorAvailableForSolidColors() = runTest {
         selection.value = ThemeSelection(AppTheme.CUSTOM, solid)
         val viewModel = createViewModel()
         runCurrent()
+        assertTrue(viewModel.uiState.value.customThemeGradientEnabled)
         val availableThemes = viewModel.uiState.value.availableThemes
 
         access.value = MemberAccess(tier = MemberTier.SUPPORTER)
