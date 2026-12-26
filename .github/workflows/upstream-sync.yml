@@ -89,8 +89,30 @@ jobs:
           git commit --no-edit
           echo "clean=true" >> "$GITHUB_OUTPUT"
 
-      - name: Report conflicts in the sync issue
-        if: steps.merge.outputs.clean == 'false'
+      - name: Rebrand and verify release state
+        if: steps.merge.outputs.clean == 'true'
+        run: |
+          tools="$RUNNER_TEMP/kino-tools"
+          node "$tools/rebrand.mjs"
+          if ! git diff --quiet HEAD; then
+            git commit -am "fix(i18n): rebrand new upstream strings"
+          fi
+          node "$tools/rebrand.mjs" --check
+          node "$tools/release-version.mjs" verify --baseline-ref="$(cat "$tools/baseline-sha")"
+
+      - name: Verify Kino identity before pushing
+        id: identity
+        if: steps.merge.outputs.clean == 'true'
+        run: |
+          if node "$RUNNER_TEMP/kino-tools/check.mjs" > "$RUNNER_TEMP/identity.txt" 2>&1; then
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "passed=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat "$RUNNER_TEMP/identity.txt"
+
+      - name: Report conflicts or identity failures in the sync issue
+        if: steps.merge.outputs.clean == 'false' || steps.identity.outputs.passed == 'false'
         env:
           BEHIND: ${{ steps.upstream.outputs.behind }}
           UPSTREAM_SHA: ${{ steps.upstream.outputs.sha }}
@@ -98,15 +120,22 @@ jobs:
         run: |
           body="$RUNNER_TEMP/issue.md"
           {
-            echo "The weekly sync could not merge upstream \`$UPSTREAM_TAG\` into \`main\` automatically."
+            echo "The weekly sync could not safely merge upstream \`$UPSTREAM_TAG\` into \`main\` automatically."
             echo
             echo "- Upstream commits behind: **$BEHIND**"
             echo "- Upstream head: \`$UPSTREAM_SHA\`"
             echo "- Checked: $(date -u +%Y-%m-%dT%H:%MZ) ([run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID))"
             echo
-            echo "Conflicted paths:"
-            echo
-            sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/conflicts.txt"
+            if [ -s "$RUNNER_TEMP/conflicts.txt" ]; then
+              echo "Conflicted paths:"
+              echo
+              sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/conflicts.txt"
+            else
+              echo "Kino identity verification failed. No branch was pushed."
+              echo '```'
+              head -n 100 "$RUNNER_TEMP/identity.txt"
+              echo '```'
+            fi
             echo
             echo "Follow docs/upstream-sync.md to merge by hand."
           } > "$body"
@@ -118,22 +147,8 @@ jobs:
             gh issue create --title "$ISSUE_TITLE" --body-file "$body"
           fi
 
-      - name: Rebrand and verify release state
-        if: steps.merge.outputs.clean == 'true'
-        run: |
-          tools="$RUNNER_TEMP/kino-tools"
-          node "$tools/rebrand.mjs"
-          if ! git diff --quiet HEAD; then
-            git commit -am "fix(i18n): rebrand new upstream strings"
-          fi
-          node "$tools/rebrand.mjs" --check
-          node "$tools/release-version.mjs" verify --baseline-ref="$(cat "$tools/baseline-sha")"
-          # New upstream branding is a decision for a person, so it lands in the pull request, not here.
-          node "$tools/check.mjs" > "$RUNNER_TEMP/identity.txt" || true
-          cat "$RUNNER_TEMP/identity.txt"
-
       - name: Push the sync branch and open a pull request
-        if: steps.merge.outputs.clean == 'true'
+        if: steps.identity.outputs.passed == 'true'
         env:
           BRANCH: ${{ steps.merge.outputs.branch }}
           BEHIND: ${{ steps.upstream.outputs.behind }}
