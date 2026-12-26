@@ -111,9 +111,8 @@ With a 4 GB Gradle heap, packaging the APKs can run out of memory after a long c
 with `--max-workers=1` and `-XX:+UseParallelGC` in `org.gradle.jvmargs`. If it still fails, stop the daemon and run it
 again: only the packaging is left.
 
-On a real TV, from the version users have now: the in-app update to the new build with its settings kept, sign-in,
-Continue Watching, one stream with ASS subtitles (a line must vanish when it ends), Dolby Vision or HDR if the TV
-has it, the launch splash. An emulator cannot show decoder, HDR, frame rate or updater behavior.
+Run the [nine-step TV checklist](operations/tv-checklist.md) before shipping. Record the device,
+build and unavailable checks alongside the results. A debug install cannot verify a production upgrade.
 
 Keep the sync branch and tag local until the owner authorizes publication to `fork`. Get explicit approval
 before merging to `main`. A debug APK cannot test a production upgrade. That check needs a newer build
