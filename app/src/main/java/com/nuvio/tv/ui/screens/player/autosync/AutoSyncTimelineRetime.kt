@@ -676,6 +676,23 @@ internal object AutoSyncTimelineRetimer {
         }
         if (!finalized.confident) trySparseFallback(validationMark)?.let { return it }
         if (finalized.confident && delayOnly == null) {
+            // Forced subtitles can be an exact subset of a full track. Activity bins may
+            // suggest a small drift and leave skipped cues at the rounded delay. Use the
+            // matched groups' delay only if it places every cue on a real reference start.
+            if (abs(finalized.alignmentScale - 1.0) <= DELAY_ONLY_SCALE_TOLERANCE &&
+                finalized.groups.size >= DELAY_REFINEMENT_MIN_GROUPS && target.size <= reference.size
+            ) {
+                val offset = refineValidatedDelayOffset(
+                    reference, target, finalized.groups, finalized.alignmentInterceptMs,
+                ).roundToLong()
+                val exact = target.all { cue ->
+                    reference.binarySearchBy(cue.startTimeMs + offset) { it.startTimeMs } >= 0
+                }
+                if (exact) {
+                    finalized = finalized.withValidatedDelayOnlyCues(reference, target, offset.toDouble())
+                        .copy(alignmentScale = 1.0)
+                }
+            }
             finalized = refineGroupedReplyTiming(
                 reference = reference,
                 target = target,

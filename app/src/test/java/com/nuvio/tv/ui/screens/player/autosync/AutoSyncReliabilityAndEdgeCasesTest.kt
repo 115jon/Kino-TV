@@ -332,6 +332,7 @@ class AutoSyncReliabilityAndEdgeCasesTest {
             val resolved = AutomaticSubtitleSync.findTimelineRetime(mkvUrl, srtUrl, emptyMap(), preferredLanguage = "en")!!
             assertTrue(resolved.timeline.confident)
             assertTrue(abs(resolved.timeline.alignmentInterceptMs - 4_320.0) <= 30.0)
+            assertEquals(forced1.map { it.startTimeMs }, resolved.timeline.cues.map { it.startTimeMs })
         }
 
         // 2. Unflagged forced track (FlagForced=0, no "forced" in name)
@@ -346,7 +347,11 @@ class AutoSyncReliabilityAndEdgeCasesTest {
         serveMkvAndSrt(mkv2, "/unflagged-forced.mkv", buildSrt(shiftCues(unflagged, 6_150L)), "/unflagged-ext.srt") { mkvUrl, srtUrl ->
             val resolved = AutomaticSubtitleSync.findTimelineRetime(mkvUrl, srtUrl, emptyMap(), preferredLanguage = "en")!!
             assertTrue(resolved.timeline.confident)
-            assertTrue(abs(resolved.timeline.alignmentInterceptMs + 6_150.0) <= 30.0)
+            assertEquals(
+                "Unflagged forced track (${resolved.timeline.alignmentSource})",
+                -6_150.0, resolved.timeline.alignmentInterceptMs, 30.0
+            )
+            assertEquals(unflagged.map { it.startTimeMs }, resolved.timeline.cues.map { it.startTimeMs })
         }
     }
 

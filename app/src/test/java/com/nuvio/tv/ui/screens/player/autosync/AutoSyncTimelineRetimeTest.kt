@@ -173,6 +173,28 @@ class AutoSyncTimelineRetimeTest {
     }
 
     @Test
+    fun activitySearchPreservesExactCueOffsetsBetweenBins() {
+        val reference = irregularTimeline(40)
+        for (offset in listOf(-6_150L, 3_825L)) {
+            val result = assertNotNull(
+                AutoSyncTimelineRetimer.retime(
+                    reference = reference,
+                    target = shift(reference, -offset),
+                    coarseScale = 1.0,
+                    coarseInterceptMs = 0.0,
+                    discoverAlignment = true,
+                    allowDelayOnly = false,
+                ),
+            )
+            assertTrue(result.confident)
+            assertEquals("activity-correlation", result.alignmentSource)
+            assertEquals(1.0, result.alignmentScale)
+            assertEquals(offset.toDouble(), result.alignmentInterceptMs)
+            assertEquals(reference.map { it.startTimeMs }, result.cues.map { it.startTimeMs })
+        }
+    }
+
+    @Test
     fun validatedDelayOnlyKeepsOneUniformOffsetDespiteLocalReferenceTimingDifferences() {
         val externalBase = irregularTimeline(220)
         val reference = externalBase.mapIndexed { index, cue ->
